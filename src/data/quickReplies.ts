@@ -73,31 +73,16 @@ Com carinho,
   {
     id: "auto-ausencia-congresso",
     tab: "auto",
-    tag: "Ativa",
-    active: true,
-    label: "Ausência — agenda aberta 18/05",
-    text: `Olá! Que bom ter seu contato por aqui 🌿
+    tag: "Reutilizável",
+    active: false,
+    label: "Ausência curta (reutilizável)",
+    text: `Olá! Recebi sua mensagem.
 
-Estou em congresso até *17/05* e retorno com agenda aberta a partir de *18/05*. Enquanto isso, você já pode garantir seu horário — não precisa esperar eu voltar 💙
+Estou fora do consultório por alguns dias e respondo por aqui assim que voltar. Se preferir, você já pode escolher um horário direto na agenda: ${LINK}
 
-👉 *Agende em 1 minuto:* ${LINK}
+Cancelamento até 24h antes tem reembolso integral.
 
-*Atendimento online:*
-• Primeira consulta
-• Retorno
-• Tirar uma dúvida rápida
-
-*Tranquilidade pra agendar:* você pode cancelar com *reembolso total até 24h antes da consulta*, sem burocracia.
-
-💡 *Dica:* há um provável reajuste de valores em junho. Agendando agora, você garante o valor atual — e, se precisar remarcar depois, é só avisar com antecedência.
-
-Por aqui, *leio todas as mensagens* e respondo assim que possível — pode me escrever à vontade 💬
-
-⚠️ *Em caso de emergência*: pronto-socorro, *SAMU 192* ou *CVV 188* (24h, gratuito e sigiloso).
-
-Com carinho,
-*Dra. Jéssica Carpaneda*
-Médica em Saúde Mental — CRM/DF`,
+Se for uma situação de risco agora, procure o pronto-socorro mais próximo ou ligue 192. O CVV (188) também atende 24h para apoio emocional.`,
   },
   {
     id: "auto-fora-horario",
@@ -171,7 +156,7 @@ Se quiser, te explico como funciona o agendamento: ${LINK}`,
     id: "c-medo-rotulo",
     tab: "casuais",
     label: "Medo de ser 'rotulado'",
-    text: `{{nome}}, entendo perfeitamente esse receio — muita gente sente o mesmo. 🌿
+    text: `{{nome}}, entendo esse receio — muita gente sente o mesmo. 🌿
 
 Diagnóstico em saúde mental não é um rótulo, é uma chave pra entender o que está acontecendo e poder cuidar. Trabalho com escuta cuidadosa, sem pressa de "carimbar" nada. Tudo é sigiloso, e nada é compartilhado fora da consulta.
 
@@ -246,7 +231,7 @@ Pra reagendar: ${LINK}`,
   { id: "a-recibo", tab: "atalhos", tag: "Documentos", label: "Recibo IR", text: `Sim, {{nome}}, o recibo serve pra dedução no IR e também pra pedido de reembolso ao plano de saúde.` },
   { id: "a-renovar", tab: "atalhos", tag: "Receita", label: "Renovar receita", text: `Renovações e ajustes de conduta exigem uma consulta de retorno, {{nome}} — questão ética. Pacientes em acompanhamento agendam um retorno (R$ 250). ${LINK}` },
   { id: "a-intervalo-curto", tab: "atalhos", tag: "Cobrança", label: "Nova consulta em intervalo curto", text: `Sim, {{nome}}. Entendo que é bem perto da consulta anterior, mas, como seria um novo atendimento, é uma nova consulta e a cobrança é feita normalmente, tá?` },
-  { id: "a-fora-brasil", tab: "atalhos", tag: "Telemedicina", label: "Fora do Brasil", text: `Sim, {{nome}}, brasileiros morando fora podem se consultar normalmente — basta CPF ativo. ${LINK}` },
+  { id: "a-fora-brasil", tab: "atalhos", tag: "Telemedicina", label: "Fora do Brasil", text: `{{nome}}, atendo brasileiros que moram fora por videochamada. O que dá para confirmar antes é a documentação que você tem e se a receita vai ser aceita onde você está, porque isso depende do tipo de receita e do país. ${LINK}` },
   { id: "a-urgencia", tab: "atalhos", tag: "Urgência", label: "Crise / urgência", text: `{{nome}}, se houver risco agora, por favor ligue no CVV 188 (24h) ou procure um pronto-socorro. Meu atendimento é ambulatorial e agendado. 💚` },
 
   // NOVOS — Receita A/B Sedex
@@ -290,21 +275,16 @@ Posso te enviar a chave PIX e o endereço de entrega?`,
     tab: "atalhos",
     tag: "Receita digital",
     label: "Receita comum/B1 digital",
-    text: `{{nome}}, receitas comuns e algumas controladas (B1, sem retenção em algumas farmácias) podem ir digital, com assinatura ICP-Brasil — chega no seu e-mail e vale em qualquer farmácia do Brasil. Se for receita A ou B amarela/azul retida, é envio físico via Sedex (taxa R$ 100, PIX). 💚`,
+    text: `{{nome}}, boa parte das receitas pode ir digital, com assinatura ICP-Brasil, e chega no seu e-mail. Se a receita é digital ou física, e se precisa de retenção, depende do tipo dela e do que a farmácia aceita, então confirmo isso com você depois da consulta. Receita física é enviada por Sedex (custo do envio R$ 100).`,
   },
   {
     id: "a-agenda-aberta-reajuste",
     tab: "atalhos",
     tag: "Agenda",
-    label: "Agenda aberta + aviso de reajuste",
-    expiresAt: "2025-05-31",
-    text: `Oi, {{nome}}! Minha agenda está aberta pra consultas a partir de *18/05* — você já pode agendar agora e não precisa esperar 💙
+    label: "Agenda aberta (reutilizável)",
+    text: `Oi, {{nome}}! Minha agenda está aberta e você já pode escolher o horário por aqui: ${LINK}
 
-👉 ${LINK}
-
-Só um aviso carinhoso: devo fazer um reajuste de valores em *junho*. Ainda não está 100% confirmado, mas se você quiser garantir o valor atual, é só agendar — pode remarcar depois sem problema, desde que avise com antecedência.
-
-Tranquilidade total: cancelamento com reembolso total até 24h antes da consulta.`,
+Cancelamento até 24h antes tem reembolso integral.`,
   },
 
   // ---------------- OBJEÇÕES (1ª pessoa) ----------------
@@ -312,7 +292,7 @@ Tranquilidade total: cancelamento com reembolso total até 24h antes da consulta
     id: "o-caro",
     tab: "objecoes",
     label: "\"Tá caro pra mim\"",
-    text: `Entendo perfeitamente, {{nome}}. 🌿 Meu valor está alinhado com a média de profissionais de saúde mental com a mesma formação, e cobre uma consulta longa (90 min na primeira), documentos quando indicados e suporte pós-consulta.
+    text: `Entendo, {{nome}}. 🌿 Meu valor está alinhado com a média de profissionais de saúde mental com a mesma formação, e cobre uma consulta longa (90 min na primeira), documentos quando indicados e suporte pós-consulta.
 
 Algumas opções que ajudam:
 • Parcelamento no cartão pelo checkout da Doctoralia
@@ -413,7 +393,7 @@ Se quiser checar: ${LINK}`,
     id: "o-plano-sulamerica",
     tab: "objecoes",
     label: '"Atende SulAmérica?"',
-    text: `Oi, {{nome}}! Entendo perfeitamente — ter plano e querer usá-lo faz todo sentido. 🌿
+    text: `Oi, {{nome}}! Entendo — ter plano e querer usá-lo faz todo sentido. 🌿
 
 Não tenho vínculo com a SulAmérica nem com outros convênios no momento. Atendo por telemedicina e, por não ter custos de clínica física, consigo praticar valores mais acessíveis sem abrir mão da qualidade:
 
@@ -422,7 +402,7 @@ Não tenho vínculo com a SulAmérica nem com outros convênios no momento. Aten
 • Suporte por WhatsApp entre consultas
 • Documentos sem custo extra quando indicados
 
-Emito recibo com CRM e CID, que você usa para pedir reembolso à SulAmérica — costuma cobrir uma parte (vale conferir o percentual no app ou SAC do plano).
+Emito recibo para você solicitar reembolso à SulAmérica. O quanto o plano devolve depende da sua cobertura, então vale conferir no app ou no SAC.
 
 A teleconsulta tem a mesma validade legal da presencial, e muitos pacientes se sentem mais à vontade no conforto de casa. Se quiser experimentar: ${LINK}`,
   },
@@ -439,7 +419,7 @@ Não atendo pela Amil — não tenho vínculo com convênios. Mas atendo 100% po
 • Suporte por WhatsApp entre consultas
 • Documentos sem custo extra quando indicados
 
-Emito recibo com CRM e CID para você solicitar reembolso à Amil (a maioria dos planos cobre uma parte — vale conferir no app ou SAC).
+Emito recibo para você solicitar reembolso à Amil. O valor devolvido depende da sua cobertura, vale conferir no app ou no SAC.
 
 A teleconsulta tem a mesma validade da presencial e muitos pacientes preferem pelo conforto de casa. Se quiser experimentar: ${LINK}`,
   },
@@ -456,7 +436,7 @@ Não tenho vínculo com o Bradesco Saúde nem com outros convênios. O atendimen
 • Suporte por WhatsApp entre consultas
 • Documentos sem custo extra quando indicados
 
-Emito recibo com CRM e CID, que você envia ao Bradesco Saúde para solicitar reembolso — costuma cobrir uma parte (confira o percentual no app Meu Bradesco Saúde).
+Emito recibo para você enviar ao Bradesco Saúde e solicitar reembolso. O valor devolvido depende da sua cobertura, confira no app do plano.
 
 A teleconsulta tem a mesma validade legal da presencial e oferece o conforto de estar em casa. Se quiser experimentar: ${LINK}`,
   },
@@ -473,7 +453,7 @@ Não atendo pela Unimed — não tenho vínculo com convênios. Atendo por telem
 • Suporte por WhatsApp entre consultas
 • Documentos sem custo extra quando indicados
 
-Emito recibo com CRM e CID para você solicitar reembolso à Unimed (a maioria das modalidades cobre uma parte — vale conferir no app ou central do plano).
+Emito recibo para você solicitar reembolso à Unimed, conforme a cobertura do seu plano. Vale conferir no app ou na central.
 
 A teleconsulta tem a mesma validade da presencial e muitos pacientes preferem o conforto de casa. Se quiser experimentar: ${LINK}`,
   },
@@ -490,7 +470,7 @@ Por não ter custos de clínica física, mantenho valores mais acessíveis sem p
 • Suporte por WhatsApp entre consultas
 • Documentos sem custo extra quando indicados
 
-Emito recibo com CRM e CID, que costuma ser aceito pela maioria dos planos para reembolso parcial. Vale conferir o percentual direto com o SAC do seu convênio.
+Emito recibo para você pedir reembolso ao seu plano, conforme a cobertura dele. Vale conferir o percentual direto no SAC do convênio.
 
 A teleconsulta tem a mesma validade da presencial. Se quiser experimentar: ${LINK}`,
   },
@@ -860,18 +840,18 @@ Manda preenchido por aqui que eu reviso com você. 💚`,
   { id: "n30", tab: "atalhos", tag: "30. Consulta", label: "30. Vai me dar diagnóstico já?", text: `Diagnóstico precisa de tempo e cuidado, {{nome}} — em geral começo com uma hipótese inicial na 1ª consulta, refinada nos retornos. Sem rótulos apressados. 🌿` },
 
   // ── Público Atendido (31–36)
-  { id: "n31", tab: "atalhos", tag: "31. Público", label: "31. Idade mínima", text: `Atendo a partir de 16 anos, {{nome}}.` },
+  { id: "n31", tab: "atalhos", tag: "31. Público", label: "31. Idade mínima", text: `Atendo adultos, {{nome}}, de 18 anos em diante.` },
   { id: "n32", tab: "atalhos", tag: "32. Público", label: "32. Crianças", text: `{{nome}}, para crianças, indico profissional de saúde mental da infância. Se quiser, posso sugerir nomes de confiança. 💚` },
   { id: "n33", tab: "atalhos", tag: "33. Público", label: "33. Idosos", text: `Sim, {{nome}}, atendo adultos e idosos. Online costuma ser confortável — familiar pode acompanhar se quiser.` },
   { id: "n34", tab: "atalhos", tag: "34. Público", label: "34. Gestantes/lactantes", text: `Sim, {{nome}}, há cuidado adaptado para gestação e amamentação, em parceria com seu obstetra quando necessário. 🌿` },
-  { id: "n35", tab: "atalhos", tag: "35. Público", label: "35. Brasileiros no exterior", text: `Sim, {{nome}}! Brasileiros morando fora podem se consultar — basta CPF ativo e internet boa. ${LINK}` },
+  { id: "n35", tab: "atalhos", tag: "35. Público", label: "35. Brasileiros no exterior", text: `{{nome}}, consigo te atender por videochamada morando fora. Antes vale confirmar sua documentação e como a receita é aceita no país onde você está, porque varia conforme o tipo de receita. ${LINK}` },
   { id: "n36", tab: "atalhos", tag: "36. Público", label: "36. LGBTQIA+ friendly", text: `Sim, {{nome}}. 🏳️‍🌈 Espaço seguro, sem julgamento, com escuta afirmativa. Pronome de sua preferência respeitado.` },
 
   // ── Documentos (37–45) — atualizado com Sedex
   { id: "n37", tab: "atalhos", tag: "37. Doc", label: "37. Atestado", text: `Sim, {{nome}}, atestados são emitidos quando clinicamente indicados, com assinatura digital válida. 🌿` },
   { id: "n38", tab: "atalhos", tag: "38. Doc", label: "38. Relatório", text: `Sim, relatórios médicos são emitidos quando necessários, {{nome}} — geralmente entrego em até 7 dias úteis após a consulta.` },
   { id: "n39", tab: "atalhos", tag: "39. Doc", label: "39. Laudo", text: `Laudos para escola, trabalho, perícia ou benefício são emitidos com base na avaliação clínica, {{nome}}. Em casos complexos, pode ser necessária mais de uma consulta. 💚` },
-  { id: "n40", tab: "atalhos", tag: "40. Doc", label: "40. Receita digital", text: `Receitas digitais (quando indicadas) têm assinatura ICP-Brasil, validade nacional e podem ser usadas em qualquer farmácia, {{nome}}. Para receitas A (amarela) e B (azul) com retenção, é envio físico via Sedex (R$ 100, PIX).` },
+  { id: "n40", tab: "atalhos", tag: "40. Doc", label: "40. Receita digital", text: `Receitas digitais (quando indicadas) têm assinatura ICP-Brasil e validade nacional, {{nome}}. A aceitação depende da farmácia e do tipo de receita, então vale confirmar antes. Receitas que exigem retenção do papel são enviadas por Sedex (R$ 100).` },
   { id: "n41", tab: "atalhos", tag: "41. Doc", label: "41. Recibo IR", text: `Sim, {{nome}}, o recibo serve para dedução no Imposto de Renda e reembolso parcial pelo plano de saúde, quando aplicável.` },
   { id: "n42", tab: "atalhos", tag: "42. Doc", label: "42. Laudo INSS", text: `Laudo para INSS é emitido quando há indicação clínica de afastamento, {{nome}}. Pode requerer mais de uma consulta para histórico consistente. 🌿` },
   { id: "n43", tab: "atalhos", tag: "43. Doc", label: "43. Declaração de comparecimento", text: `Claro, {{nome}}! Declaração de comparecimento é gratuita e enviada por e-mail logo após a consulta.` },
