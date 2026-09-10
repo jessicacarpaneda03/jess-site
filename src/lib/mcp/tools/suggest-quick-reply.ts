@@ -77,14 +77,8 @@ export default defineTool({
     }
     const chosen = library.find((r) => r.id === parsed.best_id) ?? null;
     return {
-      content: [
-        {
-          type: "text",
-          text:
-            (parsed.suggested_text ?? "") +
-            (chosen ? `\n\n— baseado em: ${chosen.label} (${chosen.id})` : ""),
-        },
-      ],
+      // Texto puro, copiável: a referência ao template fica no structuredContent.
+      content: [{ type: "text", text: parsed.suggested_text ?? "" }],
       structuredContent: {
         best_id: parsed.best_id ?? null,
         reasoning: parsed.reasoning ?? null,
