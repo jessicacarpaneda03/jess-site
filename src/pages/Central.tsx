@@ -17,12 +17,17 @@ function LinkCard({ link }: { link: CentralLink }) {
         </p>
         <p className="mt-1 text-sm text-muted-foreground">{link.description}</p>
       </div>
-      {link.external ? (
-        <span className="mt-4 text-[11px] uppercase tracking-widest text-muted-foreground">Painel SyncCare</span>
+      {link.emBreve ? (
+        <span className="mt-4 text-[11px] uppercase tracking-widest text-muted-foreground">Em breve no painel</span>
+      ) : link.href.startsWith("/painel") ? (
+        <span className="mt-4 text-[11px] uppercase tracking-widest text-muted-foreground">Painel do consultório</span>
       ) : null}
     </>
   );
 
+  if (link.emBreve) {
+    return <div className={`${cardClass} pointer-events-none opacity-60`}>{body}</div>;
+  }
   if (link.external) {
     return (
       <a href={link.href} target="_blank" rel="noreferrer noopener" className={cardClass}>
@@ -52,8 +57,8 @@ export default function Central() {
         </div>
         <h1 className="mt-6 max-w-3xl text-4xl leading-tight md:text-6xl">Tudo do consultório em um lugar.</h1>
         <p className="mt-4 max-w-2xl text-muted-foreground md:text-lg">
-          Agenda, pacientes, financeiro e WhatsApp ficam no painel SyncCare. O protocolo, as respostas prontas e os
-          materiais do Doctoralia ficam aqui. Os dois continuam funcionando como antes.
+          Agenda, pacientes, follow-ups e financeiro ficam no painel do consultório, com login. O protocolo, as respostas
+          prontas e os materiais do Doctoralia continuam aqui, como antes.
         </p>
 
         <div className="mt-12 space-y-12">
@@ -63,7 +68,7 @@ export default function Central() {
               <p className="mt-1 text-sm text-muted-foreground">{group.description}</p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {group.links.map((link) => (
-                  <LinkCard key={link.href} link={link} />
+                  <LinkCard key={link.label} link={link} />
                 ))}
               </div>
             </section>

@@ -1,12 +1,12 @@
-// Central do consultório: liga o protocolo de atendimento (este site) ao painel SyncCare (Base44).
-// Para trocar o endereço do painel, altere só SYNC_CARE_URL.
-export const SYNC_CARE_URL = "https://magic-sync-care-flow.base44.app";
+// Central do consultório: liga o protocolo de atendimento ao painel do consultório (/painel),
+// que trouxe para este site as funções do antigo SyncCare. Itens com emBreve ainda não foram portados.
 
 export type CentralLink = {
   label: string;
   description: string;
   href: string;
   external?: boolean;
+  emBreve?: boolean;
 };
 
 export type CentralGroup = {
@@ -15,40 +15,39 @@ export type CentralGroup = {
   links: CentralLink[];
 };
 
-const painel = (path: string) => `${SYNC_CARE_URL}${path}`;
 
 export const centralGroups: CentralGroup[] = [
   {
     title: "Dia de atendimento",
-    description: "Agenda, pendências e contato com os pacientes, no painel SyncCare.",
+    description: "Agenda, pendências e contato com os pacientes, no painel do consultório.",
     links: [
-      { label: "Painel do dia", description: "Resumo do dia, consultas e o que precisa de você.", href: painel("/"), external: true },
-      { label: "Pendências", description: "Pagamentos, notas a emitir, confirmações e cadastros faltando.", href: painel("/pendencias"), external: true },
-      { label: "Agenda e faturamento", description: "Consultas da semana, pagamentos e notas PJ/PF.", href: painel("/agenda"), external: true },
-      { label: "Painel de agendas", description: "Google Agenda, Notion e Doctoralia em um só lugar.", href: painel("/agendas"), external: true },
-      { label: "WhatsApp", description: "Conversas e sugestões de resposta.", href: painel("/whatsapp"), external: true },
-      { label: "Follow-ups", description: "Mensagens de D1 a D30 prontas para revisar e enviar.", href: painel("/followups"), external: true },
-      { label: "Revisões", description: "Pacientes sem consulta há 90 dias e ligações pendentes.", href: painel("/revisoes"), external: true },
+      { label: "Painel do dia", description: "Resumo do dia, consultas e o que precisa de você.", href: "/painel" },
+      { label: "Pendências", description: "Pagamentos, notas a emitir, confirmações e cadastros faltando.", href: "/painel" },
+      { label: "Agenda e faturamento", description: "Consultas da semana, pagamentos e notas PJ/PF.", href: "/painel/agenda" },
+      { label: "Painel de agendas", description: "Google Agenda, Notion e Doctoralia em um só lugar.", href: "#", emBreve: true },
+      { label: "WhatsApp", description: "Conversas e sugestões de resposta.", href: "#", emBreve: true },
+      { label: "Follow-ups", description: "Mensagens de D1 a D30 prontas para revisar e enviar.", href: "/painel/followups" },
+      { label: "Revisões", description: "Pacientes sem consulta há 90 dias e ligações pendentes.", href: "#", emBreve: true },
     ],
   },
   {
     title: "Pacientes e planos",
     description: "Cadastro, histórico e planos de acompanhamento.",
     links: [
-      { label: "Pacientes", description: "Tabela de pacientes e ficha de cada um.", href: painel("/pacientes"), external: true },
-      { label: "Planos de acompanhamento", description: "Planos, valores e frequência de retorno.", href: painel("/planos"), external: true },
-      { label: "Meus modelos", description: "Anamnese, evolução, contratos e mensagens salvas.", href: painel("/modelos"), external: true },
+      { label: "Pacientes", description: "Tabela de pacientes e ficha de cada um.", href: "/painel/pacientes" },
+      { label: "Planos de acompanhamento", description: "Planos, valores e frequência de retorno.", href: "/painel/planos" },
+      { label: "Meus modelos", description: "Anamnese, evolução, contratos e mensagens salvas.", href: "/painel/modelos" },
     ],
   },
   {
     title: "Gestão do consultório",
     description: "Dinheiro, relatórios, projetos e divulgação.",
     links: [
-      { label: "Financeiro", description: "Entradas, saídas e fluxo de caixa.", href: painel("/financeiro"), external: true },
-      { label: "Relatórios", description: "Consultas, notas por mês e exportação.", href: painel("/relatorios"), external: true },
-      { label: "Projetos", description: "Projetos fora do atendimento e seu resultado.", href: painel("/projetos"), external: true },
-      { label: "Marketing e Instagram", description: "Acervo de posts, carrosséis e campanhas.", href: painel("/marketing"), external: true },
-      { label: "Sincronizar agenda", description: "Google Agenda, Notion e importação do Doctoralia.", href: painel("/sincronizar"), external: true },
+      { label: "Financeiro", description: "Entradas, saídas e fluxo de caixa.", href: "/painel/financeiro" },
+      { label: "Relatórios", description: "Consultas, notas por mês e exportação.", href: "#", emBreve: true },
+      { label: "Projetos", description: "Projetos fora do atendimento e seu resultado.", href: "#", emBreve: true },
+      { label: "Marketing e Instagram", description: "Acervo de posts, carrosséis e campanhas.", href: "#", emBreve: true },
+      { label: "Sincronizar agenda", description: "Google Agenda, Notion e importação do Doctoralia.", href: "#", emBreve: true },
     ],
   },
   {

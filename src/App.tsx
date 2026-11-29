@@ -14,6 +14,14 @@ import WhatsappApp from "./pages/WhatsappApp.tsx";
 import Tema from "./pages/Tema.tsx";
 import Temas from "./pages/Temas.tsx";
 import Central from "./pages/Central.tsx";
+import PainelLayout from "./painel/PainelLayout.tsx";
+import Resumo from "./painel/pages/Resumo.tsx";
+import Agenda from "./painel/pages/Agenda.tsx";
+import Pacientes from "./painel/pages/Pacientes.tsx";
+import FollowUps from "./painel/pages/FollowUps.tsx";
+import Financeiro from "./painel/pages/Financeiro.tsx";
+import Planos from "./painel/pages/Planos.tsx";
+import Modelos from "./painel/pages/Modelos.tsx";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +42,15 @@ const App = () => (
           <Route path="/temas" element={<Temas />} />
           <Route path="/tema/:slug" element={<Tema />} />
           <Route path="/central" element={<Central />} />
+          <Route path="/painel" element={<PainelLayout />}>
+            <Route index element={<Resumo />} />
+            <Route path="agenda" element={<Agenda />} />
+            <Route path="pacientes" element={<Pacientes />} />
+            <Route path="followups" element={<FollowUps />} />
+            <Route path="financeiro" element={<Financeiro />} />
+            <Route path="planos" element={<Planos />} />
+            <Route path="modelos" element={<Modelos />} />
+          </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
