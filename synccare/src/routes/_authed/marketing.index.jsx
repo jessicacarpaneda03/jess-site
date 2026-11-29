@@ -12,7 +12,7 @@ import { asList, useAsync } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authed/marketing/")({
   component: Marketing,
-  head: () => ({ meta: [{ title: "Marketing & Instagram · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Marketing & Instagram · Dra. Jéssica" }] }),
 });
 
 function Marketing() {

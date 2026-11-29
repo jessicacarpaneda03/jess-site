@@ -20,7 +20,7 @@ import { asList, useAsync } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authed/agenda")({
   component: AgendaFaturamento,
-  head: () => ({ meta: [{ title: "Agenda & Faturamento · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Agenda & Faturamento · Dra. Jéssica" }] }),
 });
 
 function AgendaFaturamento() {
@@ -91,8 +91,8 @@ function AgendaFaturamento() {
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard label="Recebido no mês" value={brl(resumo.recebido)} hint={`${resumo.sessoes} sessões realizadas`} />
-        <KpiCard label="A receber" value={brl(resumo.aReceber)} hint="sessões em aberto" tone="accent" />
+        <KpiCard label="Recebido no mês" value={brl(resumo.recebido)} hint={`${resumo.sessoes} consultas realizadas`} />
+        <KpiCard label="A receber" value={brl(resumo.aReceber)} hint="consultas em aberto" tone="accent" />
         <KpiCard label="Despesas" value={brl(resumo.despesas)} hint="lançamentos do mês" />
         <KpiCard label="Saldo" value={brl(resumo.saldo)} hint={resumo.saldo >= 0 ? "caixa positivo" : "caixa negativo"} tone="dark" />
       </div>

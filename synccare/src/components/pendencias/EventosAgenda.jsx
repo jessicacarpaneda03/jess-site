@@ -45,7 +45,7 @@ export default function EventosAgenda({ atendimentos = [], pacientes = [] }) {
       </div>
 
       <p className="mt-1 text-xs text-muted-foreground">
-        Eventos que parecem sessão e ainda não são atendimentos. Os eventos de pacientes já
+        Eventos que parecem consulta e ainda não são atendimentos. Os eventos de pacientes já
         cadastrados entram automaticamente.
       </p>
 
@@ -76,7 +76,7 @@ export default function EventosAgenda({ atendimentos = [], pacientes = [] }) {
       ) : (
         <p className="mt-4 flex items-center gap-2 rounded-2xl bg-secondary/40 px-4 py-3 text-xs text-muted-foreground">
           <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
-          Tudo em sincronia: nenhum evento de sessão ficou sem atendimento.
+          Tudo em sincronia: nenhum evento de consulta ficou sem atendimento.
         </p>
       )}
     </section>

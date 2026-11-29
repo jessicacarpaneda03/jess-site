@@ -15,7 +15,7 @@ import calcularPendencias from "@/lib/pendencias";
 
 export const Route = createFileRoute("/_authed/pendencias")({
   component: Pendencias,
-  head: () => ({ meta: [{ title: "Pendências · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Pendências · Dra. Jéssica" }] }),
 });
 
 function Pendencias() {
@@ -44,7 +44,7 @@ function Pendencias() {
       <GrupoAtendimentos
         loading={loading}
         titulo="Pagamentos em aberto"
-        descricao="Sessões realizadas que ainda não foram pagas"
+        descricao="Consultas realizadas que ainda não foram pagas"
         grupo={p.pagamentos}
         vazio="Nenhum pagamento em aberto."
         acoes={(a) => (
@@ -60,7 +60,7 @@ function Pendencias() {
       <GrupoAtendimentos
         loading={loading}
         titulo="Notas a emitir"
-        descricao="Sessões realizadas sem nota — as PJ são emitidas no site da Alume"
+        descricao="Consultas realizadas sem nota — as PJ são emitidas no site da Alume"
         grupo={p.notas}
         vazio="Nenhuma nota pendente."
         acoes={(a) => <BotaoAcao onClick={() => setNota(a)}>Registrar emissão</BotaoAcao>}

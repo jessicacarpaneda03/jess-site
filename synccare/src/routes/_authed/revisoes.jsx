@@ -7,7 +7,7 @@ import { asList, useAsync } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authed/revisoes")({
   component: Revisoes,
-  head: () => ({ meta: [{ title: "Revisões de atendimento · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Revisões de atendimento · Dra. Jéssica" }] }),
 });
 
 const CARDS = [
@@ -34,7 +34,7 @@ function Revisoes() {
       <PageHeader
         eyebrow="Cuidado contínuo"
         title="Revisões de atendimento"
-        description="Quem passou 90 dias sem sessão recebe o e-mail de revisão. Sem resposta em 3 dias, entra na lista de ligações da secretaria."
+        description="Quem passou 90 dias sem consulta recebe o e-mail de revisão. Sem resposta em 3 dias, entra na lista de ligações da secretaria."
       />
 
       <div className="grid gap-4 sm:grid-cols-3">

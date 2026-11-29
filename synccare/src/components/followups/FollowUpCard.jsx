@@ -76,7 +76,7 @@ export default function FollowUpCard({ followUp, onAtualizar }) {
           </Badge>
         </div>
         <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-          sessão de {dataCurta(followUp.data_atendimento)}
+          consulta de {dataCurta(followUp.data_atendimento)}
         </p>
       </div>
 

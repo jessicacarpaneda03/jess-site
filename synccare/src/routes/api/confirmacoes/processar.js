@@ -35,6 +35,9 @@ export const Route = createFileRoute("/api/confirmacoes/processar")({
         }
 
         const base44 = context.getBase44().asServiceRole;
+        if (String(globalThis.process?.env?.ENVIOS_PACIENTES || "").trim().toLowerCase() !== "ativo") {
+          return Response.json({ pausado: true });
+        }
         const agora = new Date();
         const agoraISO = agora.toISOString();
 

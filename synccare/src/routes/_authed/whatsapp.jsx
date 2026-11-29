@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_authed/whatsapp")({
     conversa: typeof search.conversa === "string" ? search.conversa : undefined,
   }),
   component: WhatsAppPage,
-  head: () => ({ meta: [{ title: "WhatsApp · Sessão" }] }),
+  head: () => ({ meta: [{ title: "WhatsApp · Dra. Jéssica" }] }),
 });
 
 function WhatsAppPage() {
@@ -41,7 +41,7 @@ function WhatsAppPage() {
           </p>
           <h1 className="mt-2 font-display text-3xl leading-tight">WhatsApp</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Responda aos pacientes como você mesma e deixe o sistema confirmar, remarcar e lembrar as sessões.
+            Responda aos pacientes como você mesma e deixe o sistema confirmar, remarcar e lembrar as consultas.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

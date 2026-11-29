@@ -23,7 +23,7 @@ export default function PrecisaDeVoce({ pendencias, loading, faltas = 0 }) {
     },
     {
       rotulo: "Sem retorno",
-      detalhe: "30 dias ou mais sem sessão",
+      detalhe: "30 dias ou mais sem consulta",
       qtd: pendencias.semRetorno.qtd,
     },
     {

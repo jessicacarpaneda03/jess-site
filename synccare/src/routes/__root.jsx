@@ -12,7 +12,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sessão — Painel de atendimentos" },
+      { title: "Dra. Jéssica — Central do consultório" },
       { name: "description", content: "Painel de atendimentos online: agenda de pacientes, recebimentos, despesas e notas fiscais." },
     ],
     // No icon link: the platform adds the app's logo when serving.

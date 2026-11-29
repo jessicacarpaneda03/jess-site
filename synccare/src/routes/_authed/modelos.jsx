@@ -12,7 +12,7 @@ import { asList, useAsync } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authed/modelos")({
   component: Modelos,
-  head: () => ({ meta: [{ title: "Meus Modelos · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Meus Modelos · Dra. Jéssica" }] }),
 });
 
 function Modelos() {
@@ -100,7 +100,7 @@ function Modelos() {
         <div className="rounded-3xl border border-dashed border-border bg-card/50 px-6 py-14 text-center">
           <p className="font-display text-lg">Nenhum modelo salvo</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Guarde aqui os textos que você repete em toda sessão ou em cada contrato.
+            Guarde aqui os textos que você repete em toda consulta ou em cada contrato.
           </p>
           <Button className="mt-4" onClick={() => setDialog({ open: true, modelo: null })}>
             Criar primeiro modelo

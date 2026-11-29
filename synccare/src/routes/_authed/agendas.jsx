@@ -46,7 +46,7 @@ const paraAtendimento = (evento) => ({
 
 export const Route = createFileRoute("/_authed/agendas")({
   component: PainelAgendas,
-  head: () => ({ meta: [{ title: "Painel de Agendas · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Painel de Agendas · Dra. Jéssica" }] }),
 });
 
 function PainelAgendas() {
@@ -140,7 +140,7 @@ function PainelAgendas() {
       <PageHeader
         eyebrow="Google Agenda"
         title="Painel de Agendas"
-        description="Todos os seus eventos em um só lugar, atualizados automaticamente. Os que parecem sessão já entram na agenda como atendimento."
+        description="Todos os seus eventos em um só lugar, atualizados automaticamente. Os que parecem consulta já entram na agenda como atendimento."
       >
         <Button variant="outline" onClick={recarregar} disabled={carregando}>
           {carregando ? (

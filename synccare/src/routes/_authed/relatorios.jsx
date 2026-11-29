@@ -18,7 +18,7 @@ import { asList, useAsync } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authed/relatorios")({
   component: Relatorios,
-  head: () => ({ meta: [{ title: "Relatórios · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Relatórios · Dra. Jéssica" }] }),
 });
 
 const soma = (lista) => lista.reduce((total, item) => total + (Number(item.valor) || 0), 0);
@@ -180,7 +180,7 @@ function Relatorios() {
         <KpiCard
           label="Recebido no período"
           value={brl(financeiro.resumo.recebido)}
-          hint={`${financeiro.periodo} · ${financeiro.resumo.sessoes} sessões realizadas`}
+          hint={`${financeiro.periodo} · ${financeiro.resumo.sessoes} consultas realizadas`}
         />
         <KpiCard
           label="Saldo no período"
@@ -227,7 +227,7 @@ function Relatorios() {
           <div>
             <h2 className="font-display text-lg">Consultas sem nota</h2>
             <p className="text-xs text-muted-foreground">
-              Sessões realizadas que ainda pendem o documento
+              Consultas realizadas que ainda pendem o documento
             </p>
           </div>
           <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-accent">
@@ -247,7 +247,7 @@ function Relatorios() {
           ))
         ) : (
           <p className="px-6 py-8 text-sm text-muted-foreground">
-            Todas as sessões do período têm nota registrada.
+            Todas as consultas do período têm nota registrada.
           </p>
         )}
       </section>

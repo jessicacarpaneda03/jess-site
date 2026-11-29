@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   AlertCircle,
   BarChart3,
+  BookOpen,
   CalendarClock,
   CalendarDays,
   CalendarRange,
@@ -42,6 +43,9 @@ const NAV = [
 
 const EXTRA = [{ to: "/sincronizar", label: "Sincronizar agenda", icon: RefreshCw }];
 
+// Protocolo de atendimento e respostas prontas (site da Dra. Jéssica, fora deste painel).
+const PROTOCOLO_URL = "https://doctoralia-care-connect.lovable.app/central";
+
 function isActive(pathname, to) {
   return to === "/" ? pathname === "/" : pathname.startsWith(to);
 }
@@ -50,12 +54,12 @@ function Brand() {
   return (
     <Link to="/" className="flex items-center gap-3 px-1">
       <span className="grid h-10 w-10 place-items-center rounded-2xl bg-primary font-display text-lg text-primary-foreground">
-        S
+        J
       </span>
       <span className="leading-tight">
-        <span className="block font-display text-lg text-foreground">Sessão</span>
+        <span className="block font-display text-lg text-foreground">Dra. Jéssica</span>
         <span className="block text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-          atendimentos
+          consultório
         </span>
       </span>
     </Link>
@@ -113,6 +117,15 @@ export default function AppShell({ children }) {
               {label}
             </Link>
           ))}
+          <a
+            href={PROTOCOLO_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <BookOpen className="h-4 w-4" strokeWidth={1.7} />
+            Protocolo e respostas
+          </a>
         </div>
         <div className="mt-auto space-y-3 rounded-2xl border border-border/70 bg-card/70 p-4">
           <div>

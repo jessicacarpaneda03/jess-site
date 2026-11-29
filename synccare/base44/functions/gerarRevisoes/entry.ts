@@ -1,4 +1,4 @@
-import { FUSO, asList, clienteAdmin, emailsAdmin, normaliza, primeiroNome } from "../../shared/comum.ts";
+import { FUSO, asList, clienteAdmin, emailsAdmin, normaliza, primeiroNome, enviosPacientesAtivos } from "../../shared/comum.ts";
 
 const DIAS_LIMITE = 90;
 const PRAZO_DIAS = 3;
@@ -6,12 +6,13 @@ const PRAZO_DIAS = 3;
 const formatadorDia = new Intl.DateTimeFormat("en-CA", { timeZone: FUSO, year: "numeric", month: "2-digit", day: "2-digit" });
 
 const mensagemRevisao = (nome: string) =>
-  `Oi, ${primeiroNome(nome)}! Aqui é a Jéssica. Faz um tempo desde a nossa última sessão e eu queria saber como você está. Se quiser retomar os encontros ou só conversar um pouco, é só responder este e-mail.`;
+  `Oi, ${primeiroNome(nome)}! Aqui é a Dra. Jéssica. Faz um tempo desde a nossa última consulta e eu queria saber como você está. Se for o momento de marcar o retorno ou rever o tratamento, é só responder este e-mail.`;
 
 // Pacientes sem atendimento nos últimos 90 dias recebem o e-mail de revisão.
 export default async function (req: Request) {
   const { erro, base44 } = await clienteAdmin(req);
   if (erro) return erro;
+  if (!enviosPacientesAtivos()) return Response.json({ pausado: true, total: 0, enviados: 0, nao_entregues: 0 });
 
   const agora = Date.now();
   const limite = agora - DIAS_LIMITE * 86400000;

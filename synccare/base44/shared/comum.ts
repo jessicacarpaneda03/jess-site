@@ -33,3 +33,7 @@ export async function emailsAdmin(base44: any) {
 export async function lerCorpo(req: Request) {
   return await req.json().catch(() => ({}));
 }
+// Trava dos envios automáticos a pacientes (e-mail e WhatsApp).
+// Fica desligada até a Dra. Jéssica aprovar os textos. Para ligar, crie o segredo ENVIOS_PACIENTES com o valor "ativo".
+export const enviosPacientesAtivos = () =>
+  String(Deno.env.get("ENVIOS_PACIENTES") || "").trim().toLowerCase() === "ativo";

@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authed/pacientes/")({
   component: TabelaPacientes,
-  head: () => ({ meta: [{ title: "Tabela de Pacientes · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Tabela de Pacientes · Dra. Jéssica" }] }),
 });
 
 const iniciais = (nome) =>

@@ -14,7 +14,7 @@ import { asList, useAsync } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authed/pacientes/$pacienteId")({
   component: PacienteDetalhe,
-  head: () => ({ meta: [{ title: "Paciente · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Paciente · Dra. Jéssica" }] }),
 });
 
 function PacienteDetalhe() {
@@ -79,7 +79,7 @@ function PacienteDetalhe() {
           </p>
           <h1 className="mt-2 font-display text-3xl leading-tight sm:text-4xl">{paciente.nome}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            {paciente.plano_nome || "Sem plano"} · {brl(paciente.valor_sessao)} por sessão
+            {paciente.plano_nome || "Sem plano"} · {brl(paciente.valor_sessao)} por consulta
           </p>
           {paciente.telefone || paciente.email ? (
             <p className="mt-1 text-xs text-muted-foreground">
@@ -100,8 +100,8 @@ function PacienteDetalhe() {
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard label="Sessões realizadas" value={realizados.length} hint="no histórico" />
-        <KpiCard label="Recebido" value={brl(recebido)} hint="sessões pagas" />
+        <KpiCard label="Consultas realizadas" value={realizados.length} hint="no histórico" />
+        <KpiCard label="Recebido" value={brl(recebido)} hint="consultas pagas" />
         <KpiCard label="Em aberto" value={brl(aReceber)} hint="aguardando pagamento" tone="accent" />
         <KpiCard label="Notas pendentes" value={notasPendentes} hint="sem emissão" tone="dark" />
       </div>

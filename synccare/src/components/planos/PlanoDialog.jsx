@@ -109,7 +109,7 @@ export default function PlanoDialog({ open, onOpenChange, plano, onSaved }) {
               />
             </div>
             <div className="space-y-1.5">
-              <Label>Sessões por mês</Label>
+              <Label>Consultas por mês</Label>
               <Input
                 type="number"
                 value={form.sessoes_mes}

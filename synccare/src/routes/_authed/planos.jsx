@@ -11,7 +11,7 @@ import { asList, useAsync } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authed/planos")({
   component: Planos,
-  head: () => ({ meta: [{ title: "Planos de Acompanhamento · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Planos de Acompanhamento · Dra. Jéssica" }] }),
 });
 
 function Planos() {
@@ -55,7 +55,7 @@ function Planos() {
                 <div>
                   <p className="font-display text-lg leading-snug">{plano.nome}</p>
                   <p className="text-[11px] text-muted-foreground">
-                    {plano.frequencia} · {plano.sessoes_mes} sessões/mês
+                    {plano.frequencia} · {plano.sessoes_mes} consultas/mês
                   </p>
                 </div>
                 <button

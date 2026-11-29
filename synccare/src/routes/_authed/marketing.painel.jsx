@@ -12,7 +12,7 @@ import { asList, useAsync } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authed/marketing/painel")({
   component: PainelMarketing,
-  head: () => ({ meta: [{ title: "Painel de marketing · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Painel de marketing · Dra. Jéssica" }] }),
 });
 
 const contar = (rows, campo, valor) => rows.find((r) => r[campo] === valor)?.count || 0;

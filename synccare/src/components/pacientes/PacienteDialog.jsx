@@ -111,7 +111,7 @@ export default function PacienteDialog({ open, onOpenChange, paciente, planos = 
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label>Valor da sessão</Label>
+              <Label>Valor da consulta</Label>
               <Input
                 type="number"
                 step="0.01"

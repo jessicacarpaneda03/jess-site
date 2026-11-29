@@ -1,4 +1,4 @@
-import { FUSO, asList, clienteAdmin, normaliza, primeiroNome } from "../../shared/comum.ts";
+import { FUSO, asList, clienteAdmin, normaliza, primeiroNome, enviosPacientesAtivos } from "../../shared/comum.ts";
 
 const APP_URL = "https://magic-sync-care-flow.base44.app";
 const JANELA_MS = 24 * 3600 * 1000;
@@ -38,6 +38,7 @@ async function conversasPorTelefone(base44: any) {
 export default async function (req: Request) {
   const { erro, base44 } = await clienteAdmin(req);
   if (erro) return erro;
+  if (!enviosPacientesAtivos()) return Response.json({ pausado: true, enviadas: 0, alertas: 0, sem_email: 0, falhas: 0 });
 
   const agora = new Date();
   const agoraISO = agora.toISOString();

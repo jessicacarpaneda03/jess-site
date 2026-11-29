@@ -123,7 +123,7 @@ export default function GoogleAgendaCard({ pacientes, onImported }) {
         <div>
           <h2 className="font-display text-lg">Google Agenda</h2>
           <p className="text-xs text-muted-foreground">
-            Conectada · os eventos do mês são lidos automaticamente e os que parecem sessão já vêm
+            Conectada · os eventos do mês são lidos automaticamente e os que parecem consulta já vêm
             marcados para virar atendimento.
           </p>
         </div>

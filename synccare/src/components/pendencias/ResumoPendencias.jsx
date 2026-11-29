@@ -3,8 +3,8 @@ import { brl } from "@/lib/format";
 
 export default function ResumoPendencias({ pendencias, loading }) {
   const itens = [
-    { rotulo: "Em aberto a receber", valor: brl(pendencias.pagamentos.valor), nota: `${pendencias.pagamentos.qtd} sessões` },
-    { rotulo: "Notas a emitir", valor: brl(pendencias.notas.valor), nota: `${pendencias.notas.qtd} sessões` },
+    { rotulo: "Em aberto a receber", valor: brl(pendencias.pagamentos.valor), nota: `${pendencias.pagamentos.qtd} consultas` },
+    { rotulo: "Notas a emitir", valor: brl(pendencias.notas.valor), nota: `${pendencias.notas.qtd} consultas` },
     { rotulo: "Agendadas vencidas", valor: brl(pendencias.vencidas.valor), nota: `${pendencias.vencidas.qtd} consultas` },
     { rotulo: "Sem retorno", valor: `${pendencias.semRetorno.qtd}`, nota: "pacientes" },
   ];

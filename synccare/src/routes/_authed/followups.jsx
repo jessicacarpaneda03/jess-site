@@ -10,7 +10,7 @@ const MARCOS = ["Todos", "D1", "D3", "D7", "D14", "D30"];
 
 export const Route = createFileRoute("/_authed/followups")({
   component: FollowUpsPage,
-  head: () => ({ meta: [{ title: "Follow-ups · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Follow-ups · Dra. Jéssica" }] }),
 });
 
 function FollowUpsPage() {

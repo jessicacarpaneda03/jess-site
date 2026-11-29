@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authed/projetos")({
   component: Projetos,
-  head: () => ({ meta: [{ title: "Projetos · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Projetos · Dra. Jéssica" }] }),
 });
 
 const STATUS_STYLE = {
@@ -39,7 +39,7 @@ function Projetos() {
   return (
     <div className="space-y-8">
       <PageHeader
-        eyebrow="Fora da sessão"
+        eyebrow="Fora do consultório"
         title="Projetos"
         description="Grupos, cursos, supervisões e ideias que você está tocando."
       >

@@ -13,7 +13,7 @@ export default function EventoAgendaItem({ evento, criando, onCriar }) {
         <span className="block truncate text-[11px] text-muted-foreground">
           {evento.duracaoMin} min
           {evento.pacienteNome ? ` · ${evento.pacienteNome}` : ""}
-          {evento.provavel ? " · parece sessão" : " · compromisso"}
+          {evento.provavel ? " · parece consulta" : " · compromisso"}
         </span>
       </span>
       {evento.importado ? (

@@ -26,7 +26,7 @@ const normaliza = (texto) =>
 const primeiroNome = (nome = "") => nome.trim().split(/\s+/)[0] || "";
 
 const mensagemRevisao = (nome) =>
-  `Oi, ${primeiroNome(nome)}! Aqui é a Jéssica. Faz um tempo desde a nossa última sessão e eu queria saber como você está. Se quiser retomar os encontros ou só conversar um pouco, é só responder este e-mail.`;
+  `Oi, ${primeiroNome(nome)}! Aqui é a Dra. Jéssica. Faz um tempo desde a nossa última consulta e eu queria saber como você está. Se for o momento de marcar o retorno ou rever o tratamento, é só responder este e-mail.`;
 
 // Pacientes sem atendimento nos últimos 90 dias recebem o e-mail de revisão.
 export const Route = createFileRoute("/api/revisoes/gerar")({
@@ -39,6 +39,9 @@ export const Route = createFileRoute("/api/revisoes/gerar")({
         }
 
         const base44 = context.getBase44().asServiceRole;
+        if (String(globalThis.process?.env?.ENVIOS_PACIENTES || "").trim().toLowerCase() !== "ativo") {
+          return Response.json({ pausado: true });
+        }
         const agora = Date.now();
         const limite = agora - DIAS_LIMITE * 86400000;
 

@@ -20,7 +20,7 @@ import calcularPendencias from "@/lib/pendencias";
 
 export const Route = createFileRoute("/_authed/")({
   component: Painel,
-  head: () => ({ meta: [{ title: "Painel · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Painel · Dra. Jéssica" }] }),
 });
 
 const variacao = (atual, anterior) => {
@@ -132,14 +132,14 @@ function Painel() {
         <KpiCard
           label="Recebido no mês"
           value={brl(resumo.recebido)}
-          hint={`${resumo.sessoes} sessões realizadas`}
+          hint={`${resumo.sessoes} consultas realizadas`}
           icon={Wallet}
           delta={variacao(resumo.recebido, anterior.recebido)}
         />
         <KpiCard
           label="A receber"
           value={brl(resumo.aReceber)}
-          hint="sessões realizadas em aberto"
+          hint="consultas realizadas em aberto"
           icon={CircleDollarSign}
           tone="accent"
           delta={variacao(resumo.aReceber, anterior.aReceber)}
@@ -228,7 +228,7 @@ function Painel() {
           <div className="px-6 py-10 text-center">
             <p className="font-display text-lg">Nenhum atendimento hoje</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Aproveite para revisar pendências ou agendar a próxima sessão.
+              Aproveite para revisar pendências ou agendar a próxima consulta.
             </p>
             <Button
               variant="outline"

@@ -8,7 +8,7 @@ import { asList, useAsync } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authed/sincronizar")({
   component: Sincronizar,
-  head: () => ({ meta: [{ title: "Sincronizar agenda · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Sincronizar agenda · Dra. Jéssica" }] }),
 });
 
 function Sincronizar() {

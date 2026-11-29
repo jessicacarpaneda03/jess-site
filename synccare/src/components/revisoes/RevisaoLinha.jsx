@@ -20,7 +20,7 @@ export default function RevisaoLinha({ revisao, onStatus }) {
         <p className="truncate text-sm font-medium">{revisao.paciente_nome}</p>
         <p className="truncate text-[11px] text-muted-foreground">
           {revisao.email || revisao.telefone || "sem contato"} ·{" "}
-          {revisao.dias_sem_atendimento ?? "—"} dias sem sessão
+          {revisao.dias_sem_atendimento ?? "—"} dias sem consulta
           {revisao.enviado_em ? ` · e-mail em ${dataCurta(revisao.enviado_em)}` : ""}
         </p>
       </div>

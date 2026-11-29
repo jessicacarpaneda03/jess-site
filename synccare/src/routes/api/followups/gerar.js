@@ -6,15 +6,15 @@ const FUSO = "America/Sao_Paulo";
 
 const MENSAGENS = {
   1: (nome) =>
-    `Oi, ${nome}! Aqui é a Jéssica. Passando para saber como você está depois da nossa sessão de ontem. Se precisar falar comigo antes do próximo encontro, me chama por aqui.`,
+    `Oi, ${nome}! Aqui é a Dra. Jéssica. Passando para saber como você está depois da nossa consulta de ontem. Se surgir alguma dúvida sobre o que combinamos, pode me escrever por aqui.`,
   3: (nome) =>
-    `Oi, ${nome}! Jéssica aqui. Como estão esses dias? Se algo da nossa conversa ficou ecoando, pode me contar por aqui.`,
+    `Oi, ${nome}! Aqui é a Dra. Jéssica. Como estão esses primeiros dias depois da consulta? Se tiver qualquer dúvida sobre o plano que combinamos, me conta por aqui.`,
   7: (nome) =>
-    `Oi, ${nome}! Jéssica aqui. Já faz uma semana da nossa sessão. Como você está se sentindo? Se quiser adiantar algo para o próximo encontro, me escreve.`,
+    `Oi, ${nome}! Aqui é a Dra. Jéssica. Já faz uma semana da nossa consulta. Como você está se sentindo? Se notar algo diferente ou tiver alguma dúvida, me escreve.`,
   14: (nome) =>
-    `Oi, ${nome}! Aqui é a Jéssica. Duas semanas desde a nossa última conversa. Como você está? Me conta como anda a sua rotina.`,
+    `Oi, ${nome}! Aqui é a Dra. Jéssica. Já são duas semanas desde a nossa consulta. Como você está? Me conta como andam o sono e a rotina.`,
   30: (nome) =>
-    `Oi, ${nome}! Jéssica aqui. Faz um mês da nossa última sessão e queria saber como você está. Se fizer sentido retomar os encontros, me avisa que combinamos um horário.`,
+    `Oi, ${nome}! Aqui é a Dra. Jéssica. Faz um mês da nossa última consulta e queria saber como você está. Se estiver perto do seu retorno, me avisa que combinamos um horário.`,
 };
 
 const formatadorDia = new Intl.DateTimeFormat("en-CA", {

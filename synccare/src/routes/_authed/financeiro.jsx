@@ -18,7 +18,7 @@ import { brl } from "@/lib/format";
 
 export const Route = createFileRoute("/_authed/financeiro")({
   component: Financeiro,
-  head: () => ({ meta: [{ title: "Financeiro · Sessão" }] }),
+  head: () => ({ meta: [{ title: "Financeiro · Dra. Jéssica" }] }),
 });
 
 function Financeiro() {
