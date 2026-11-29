@@ -1,7 +1,8 @@
 import heroBg from "@/assets/hero-bg.jpg";
 import { doctor } from "@/data/protocol";
 import { Button } from "@/components/ui/button";
-import { ArrowDown, Stethoscope } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowDown, LayoutDashboard, Stethoscope } from "lucide-react";
 
 export const Hero = () => (
   <header className="relative overflow-hidden">
@@ -37,6 +38,12 @@ export const Hero = () => (
             Ver o fluxo completo
             <ArrowDown className="ml-2 h-4 w-4" />
           </a>
+        </Button>
+        <Button asChild variant="outline" size="lg" className="rounded-full px-7">
+          <Link to="/central">
+            <LayoutDashboard className="mr-2 h-4 w-4" />
+            Central do consultório
+          </Link>
         </Button>
         <Button asChild variant="outline" size="lg" className="rounded-full px-7">
           <a href={doctor.bookingUrl} target="_blank" rel="noreferrer noopener">

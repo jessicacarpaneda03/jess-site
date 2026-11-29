@@ -13,6 +13,7 @@ import AuditoriaTemplates from "./pages/AuditoriaTemplates.tsx";
 import WhatsappApp from "./pages/WhatsappApp.tsx";
 import Tema from "./pages/Tema.tsx";
 import Temas from "./pages/Temas.tsx";
+import Central from "./pages/Central.tsx";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/whatsapp" element={<WhatsappApp />} />
           <Route path="/temas" element={<Temas />} />
           <Route path="/tema/:slug" element={<Tema />} />
+          <Route path="/central" element={<Central />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
