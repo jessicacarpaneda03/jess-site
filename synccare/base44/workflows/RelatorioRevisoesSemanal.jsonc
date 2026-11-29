@@ -1,0 +1,83 @@
+{
+  "name": "Relat\u00f3rio semanal de revis\u00f5es",
+  "description": "Toda segunda-feira \u00e0s 8h envia o relat\u00f3rio dos pacientes que n\u00e3o responderam ao e-mail de revis\u00e3o de atendimento.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 8 * * 1",
+      "one_time_date": null,
+      "timezone": "America/Sao_Paulo",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "relatorio_revisoes_semanal",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "levantar_numeros": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "relatorioRevisoes",
+            "args": {}
+          },
+          "then": "tem_destinatario",
+          "x-base44": {
+            "title": "Levantar os n\u00fameros da semana"
+          }
+        }
+      },
+      {
+        "tem_destinatario": {
+          "switch": [
+            {
+              "when": "${ .levantar_numeros.email_admin != \"\" }",
+              "then": "enviar_relatorio",
+              "x-base44": {
+                "title": "Existe e-mail da administradora"
+              }
+            },
+            {
+              "when": "${ true }",
+              "then": "end"
+            }
+          ]
+        }
+      },
+      {
+        "enviar_relatorio": {
+          "call": "send_email",
+          "with": {
+            "template_name": "RelatorioRevisoes",
+            "to": "${ .levantar_numeros.email_admin }",
+            "variables": {
+              "enviados": "${ .levantar_numeros.enviados }",
+              "sem_resposta": "${ .levantar_numeros.sem_resposta }",
+              "respondidos": "${ .levantar_numeros.respondidos }",
+              "pendentes": "${ .levantar_numeros.pendentes }",
+              "lista": "${ .levantar_numeros.lista }"
+            },
+            "category": "transactional",
+            "description": "Relat\u00f3rio semanal das revis\u00f5es de atendimento sem resposta"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Enviar relat\u00f3rio por e-mail"
+          }
+        }
+      }
+    ]
+  }
+}

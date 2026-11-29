@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 34 46% 95%;
+    --foreground: 20 30% 7%;
+    --card: 36 55% 99%;
+    --card-foreground: 20 30% 7%;
+    --popover: 36 55% 99%;
+    --popover-foreground: 20 30% 7%;
+    --primary: 154 36% 12%;
+    --primary-foreground: 36 55% 97%;
+    --secondary: 33 34% 89%;
+    --secondary-foreground: 154 32% 14%;
+    --muted: 33 30% 91%;
+    --muted-foreground: 22 16% 33%;
+    --accent: 16 70% 43%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 42%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 24% 79%;
+    --input: 30 24% 77%;
+    --ring: 154 36% 24%;
+    --chart-1: 154 36% 17%;
+    --chart-2: 16 70% 50%;
+    --chart-3: 36 72% 49%;
+    --chart-4: 12 48% 34%;
+    --chart-5: 342 44% 46%;
+    --radius: 1rem;
+    --font-heading: "Fraunces", ui-serif, Georgia, serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 34 38% 92%;
+    --sidebar-foreground: 20 30% 10%;
+    --sidebar-primary: 154 36% 12%;
+    --sidebar-primary-foreground: 36 55% 97%;
+    --sidebar-accent: 33 32% 86%;
+    --sidebar-accent-foreground: 154 32% 14%;
+    --sidebar-border: 30 24% 78%;
+    --sidebar-ring: 154 36% 24%;
+  }
+
+  .dark {
+    --background: 22 22% 6%;
+    --foreground: 36 48% 96%;
+    --card: 22 18% 9%;
+    --card-foreground: 36 48% 96%;
+    --popover: 22 18% 9%;
+    --popover-foreground: 36 48% 96%;
+    --primary: 36 48% 95%;
+    --primary-foreground: 22 24% 8%;
+    --secondary: 22 15% 14%;
+    --secondary-foreground: 36 48% 96%;
+    --muted: 22 15% 14%;
+    --muted-foreground: 32 16% 70%;
+    --accent: 16 74% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 22 15% 19%;
+    --input: 22 15% 21%;
+    --ring: 36 48% 82%;
+    --chart-1: 36 48% 88%;
+    --chart-2: 16 74% 56%;
+    --chart-3: 36 72% 54%;
+    --chart-4: 12 48% 50%;
+    --chart-5: 342 44% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.22);
+  }
+}

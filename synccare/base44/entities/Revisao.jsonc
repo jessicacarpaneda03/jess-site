@@ -1,0 +1,120 @@
+{
+  "name": "Revisao",
+  "type": "object",
+  "properties": {
+    "paciente_id": {
+      "type": "string",
+      "title": "Paciente (registro)"
+    },
+    "paciente_nome": {
+      "type": "string",
+      "title": "Paciente"
+    },
+    "email": {
+      "type": "string",
+      "title": "E-mail"
+    },
+    "telefone": {
+      "type": "string",
+      "title": "Telefone"
+    },
+    "ultimo_atendimento": {
+      "type": "string",
+      "format": "date",
+      "title": "\u00daltimo atendimento"
+    },
+    "dias_sem_atendimento": {
+      "type": "number",
+      "title": "Dias sem atendimento"
+    },
+    "enviado_em": {
+      "type": "string",
+      "format": "date-time",
+      "title": "E-mail enviado em"
+    },
+    "prazo_resposta": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Prazo para responder"
+    },
+    "mensagem": {
+      "type": "string",
+      "title": "Mensagem enviada"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Enviado",
+        "Respondido",
+        "Contato telef\u00f4nico",
+        "Conclu\u00eddo"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "Enviado"
+    },
+    "envio_status": {
+      "type": "string",
+      "title": "Situa\u00e7\u00e3o do envio"
+    },
+    "tarefa_criada_em": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Tarefa de liga\u00e7\u00e3o criada em"
+    },
+    "observacoes": {
+      "type": "string",
+      "title": "Observa\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "paciente_nome",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

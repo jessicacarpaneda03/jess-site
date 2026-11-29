@@ -1,0 +1,42 @@
+{
+  "name": "Aviso de novo paciente",
+  "description": "Envia um e-mail para a administradora sempre que um paciente \u00e9 cadastrado.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "Paciente"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "aviso_novo_paciente",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "avisar": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "avisoAtividade",
+            "args": {
+              "tipo": "paciente",
+              "nome": "${ .trigger.data.nome // \"Paciente\" }",
+              "quando": "${ .trigger.data.created_date // \"\" }",
+              "detalhe": "Telefone: ${ .trigger.data.telefone // \"n\u00e3o informado\" } \u00b7 Frequ\u00eancia: ${ .trigger.data.frequencia // \"n\u00e3o informada\" }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Avisar por e-mail"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Follow-ups autom\u00e1ticos (D1 a D30)",
+  "description": "Todos os dias \u00e0s 8h prepara as mensagens de follow-up dos atendimentos realizados (D1, D3, D7, D14 e D30) e envia um resumo por e-mail.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 8 * * *",
+      "one_time_date": null,
+      "timezone": "America/Sao_Paulo",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "followups_diarios",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "preparar_followups": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "gerarFollowUps",
+            "args": {}
+          },
+          "then": "tem_followups",
+          "x-base44": {
+            "title": "Preparar follow-ups do dia",
+            "description": "D1, D3, D7, D14 e D30"
+          }
+        }
+      },
+      {
+        "tem_followups": {
+          "switch": [
+            {
+              "when": "${ .preparar_followups.total > 0 }",
+              "then": "enviar_resumo",
+              "x-base44": {
+                "title": "Existem mensagens para hoje"
+              }
+            },
+            {
+              "when": "${ true }",
+              "then": "end"
+            }
+          ]
+        }
+      },
+      {
+        "enviar_resumo": {
+          "call": "send_email",
+          "with": {
+            "template_name": "FollowUpsDoDia",
+            "to": "${ .preparar_followups.email_admin }",
+            "variables": {
+              "total": "${ .preparar_followups.total }",
+              "d1": "${ .preparar_followups.por_marco.D1 }",
+              "d3": "${ .preparar_followups.por_marco.D3 }",
+              "d7": "${ .preparar_followups.por_marco.D7 }",
+              "d14": "${ .preparar_followups.por_marco.D14 }",
+              "d30": "${ .preparar_followups.por_marco.D30 }"
+            },
+            "category": "transactional",
+            "description": "Resumo di\u00e1rio com as mensagens de follow-up preparadas"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Enviar resumo por e-mail"
+          }
+        }
+      }
+    ]
+  }
+}

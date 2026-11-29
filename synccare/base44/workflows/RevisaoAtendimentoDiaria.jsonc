@@ -1,0 +1,59 @@
+{
+  "name": "Revis\u00e3o de atendimento di\u00e1ria",
+  "description": "Todos os dias \u00e0s 9h procura pacientes sem atendimento nos \u00faltimos 90 dias, envia o e-mail de revis\u00e3o e, ap\u00f3s 3 dias sem resposta, cria a tarefa de contato telef\u00f4nico para a secretaria.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 9 * * *",
+      "one_time_date": null,
+      "timezone": "America/Sao_Paulo",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "revisao_atendimento_diaria",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "enviar_revisoes": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "gerarRevisoes",
+            "args": {}
+          },
+          "then": "criar_tarefas",
+          "x-base44": {
+            "title": "Enviar e-mails de revis\u00e3o",
+            "description": "Pacientes sem sess\u00e3o h\u00e1 90 dias"
+          }
+        }
+      },
+      {
+        "criar_tarefas": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "cobrarRevisoes",
+            "args": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Criar tarefas de liga\u00e7\u00e3o",
+            "description": "E-mails sem resposta h\u00e1 3 dias"
+          }
+        }
+      }
+    ]
+  }
+}
