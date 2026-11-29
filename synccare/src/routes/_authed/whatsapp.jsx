@@ -41,7 +41,7 @@ function WhatsAppPage() {
           </p>
           <h1 className="mt-2 font-display text-3xl leading-tight">WhatsApp</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Responda aos pacientes como você mesma e deixe o sistema confirmar, remarcar e lembrar as consultas.
+            Responda aos pacientes como você mesma e deixe o sistema sugerir horários e lembrar as consultas. Quem confirma a agenda é você.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
