@@ -1,0 +1,207 @@
+{
+  "name": "Atendimento",
+  "type": "object",
+  "properties": {
+    "paciente_id": {
+      "type": "string",
+      "title": "Paciente (registro)"
+    },
+    "paciente_nome": {
+      "type": "string",
+      "title": "Paciente"
+    },
+    "data_hora": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Data e hora"
+    },
+    "duracao_min": {
+      "type": "number",
+      "title": "Dura\u00e7\u00e3o (min)",
+      "default": 50
+    },
+    "tipo_consulta": {
+      "type": "string",
+      "title": "Tipo de consulta"
+    },
+    "modalidade": {
+      "type": "string",
+      "title": "Modalidade",
+      "enum": [
+        "Online",
+        "Presencial"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "Online"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Agendado",
+        "Confirmado",
+        "Realizado",
+        "Faltou",
+        "Cancelado"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "Agendado"
+    },
+    "valor": {
+      "type": "number",
+      "title": "Valor",
+      "default": 0
+    },
+    "pago": {
+      "type": "boolean",
+      "title": "Pago",
+      "default": false
+    },
+    "data_pagamento": {
+      "type": "string",
+      "format": "date",
+      "title": "Data do pagamento"
+    },
+    "forma_pagamento": {
+      "type": "string",
+      "title": "Forma de pagamento",
+      "enum": [
+        "Pix",
+        "Cart\u00e3o",
+        "Dinheiro",
+        "Transfer\u00eancia",
+        "Conv\u00eanio",
+        "Outro"
+      ]
+    },
+    "regime": {
+      "type": "string",
+      "title": "PJ / PF",
+      "enum": [
+        "PJ",
+        "PF"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "nota_emitida": {
+      "type": "boolean",
+      "title": "Nota emitida",
+      "default": false
+    },
+    "nota_numero": {
+      "type": "string",
+      "title": "N\u00famero da nota"
+    },
+    "data_nota": {
+      "type": "string",
+      "format": "date",
+      "title": "Data de emiss\u00e3o da nota"
+    },
+    "origem": {
+      "type": "string",
+      "title": "Origem",
+      "enum": [
+        "Manual",
+        "Google Agenda",
+        "Notion",
+        "Doctoralia"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "Manual"
+    },
+    "google_event_id": {
+      "type": "string",
+      "title": "Evento da Google Agenda"
+    },
+    "confirmacao_token": {
+      "type": "string",
+      "title": "C\u00f3digo do pedido de confirma\u00e7\u00e3o"
+    },
+    "confirmacao_enviada_em": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Confirma\u00e7\u00e3o pedida em"
+    },
+    "confirmado_em": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Confirmado em"
+    },
+    "alerta_confirmacao": {
+      "type": "boolean",
+      "title": "Alerta de confirma\u00e7\u00e3o",
+      "default": false
+    },
+    "alerta_confirmacao_em": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Alerta criado em"
+    },
+    "observacoes": {
+      "type": "string",
+      "title": "Observa\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "paciente_nome",
+    "data_hora"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

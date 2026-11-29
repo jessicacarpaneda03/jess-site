@@ -1,0 +1,115 @@
+{
+  "name": "FollowUp",
+  "type": "object",
+  "properties": {
+    "paciente_id": {
+      "type": "string",
+      "title": "Paciente (registro)"
+    },
+    "paciente_nome": {
+      "type": "string",
+      "title": "Paciente"
+    },
+    "telefone": {
+      "type": "string",
+      "title": "Telefone / WhatsApp"
+    },
+    "atendimento_id": {
+      "type": "string",
+      "title": "Atendimento"
+    },
+    "data_atendimento": {
+      "type": "string",
+      "format": "date",
+      "title": "Data do atendimento"
+    },
+    "marco": {
+      "type": "string",
+      "title": "Marco",
+      "enum": [
+        "D1",
+        "D3",
+        "D7",
+        "D14",
+        "D30"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "pink"
+      ]
+    },
+    "mensagem": {
+      "type": "string",
+      "title": "Mensagem sugerida"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Pendente",
+        "Enviado",
+        "Ignorado"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "default": "Pendente"
+    },
+    "enviado_em": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Enviado em"
+    }
+  },
+  "required": [
+    "paciente_nome",
+    "marco",
+    "data_atendimento"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

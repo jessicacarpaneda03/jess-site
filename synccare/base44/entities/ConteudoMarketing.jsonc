@@ -1,0 +1,168 @@
+{
+  "name": "ConteudoMarketing",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "tipo": {
+      "type": "string",
+      "title": "Formato",
+      "enum": [
+        "Post",
+        "Carrossel",
+        "Reels",
+        "Stories",
+        "Legenda",
+        "Campanha",
+        "Roteiro",
+        "Outro"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "yellow",
+        "gray",
+        "green",
+        "blue",
+        "gray"
+      ],
+      "default": "Post"
+    },
+    "canal": {
+      "type": "string",
+      "title": "Canal",
+      "enum": [
+        "Instagram",
+        "WhatsApp",
+        "E-mail",
+        "Site",
+        "Outro"
+      ],
+      "enumColors": [
+        "pink",
+        "green",
+        "blue",
+        "purple",
+        "gray"
+      ],
+      "default": "Instagram"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Ideia",
+        "Rascunho",
+        "Aprovado",
+        "Agendado",
+        "Publicado"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "Rascunho"
+    },
+    "conteudo": {
+      "type": "string",
+      "title": "Conte\u00fado / texto do material"
+    },
+    "legenda": {
+      "type": "string",
+      "title": "Legenda"
+    },
+    "hashtags": {
+      "type": "string",
+      "title": "Hashtags"
+    },
+    "imagens": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Imagens (links)"
+    },
+    "data_publicacao": {
+      "type": "string",
+      "format": "date",
+      "title": "Data de publica\u00e7\u00e3o"
+    },
+    "origem": {
+      "type": "string",
+      "title": "Criado por",
+      "enum": [
+        "Claude",
+        "ChatGPT",
+        "Codex",
+        "Notion",
+        "Manual"
+      ],
+      "enumColors": [
+        "purple",
+        "green",
+        "blue",
+        "gray",
+        "yellow"
+      ],
+      "default": "Claude"
+    },
+    "link_referencia": {
+      "type": "string",
+      "title": "Link de origem (Notion, drive, etc.)"
+    },
+    "observacoes": {
+      "type": "string",
+      "title": "Observa\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "titulo"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

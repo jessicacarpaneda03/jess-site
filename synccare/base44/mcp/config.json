@@ -1,0 +1,111 @@
+{
+  "auth": "oauth",
+  "tools": {
+    "entity_overrides": {
+      "Atendimento": { "operations": [] },
+      "FollowUp": { "operations": [] },
+      "Lancamento": { "operations": [] },
+      "Modelo": { "operations": [] },
+      "Paciente": { "operations": [] },
+      "Plano": { "operations": [] },
+      "Projeto": { "operations": [] },
+      "Revisao": { "operations": [] },
+      "User": { "operations": [] },
+      "ConteudoMarketing": {
+        "operations": ["read"],
+        "description": "Acervo de todo conteúdo criativo e de marketing (Instagram: posts, carrosséis, reels, stories, legendas, campanhas). Salve aqui tudo que produzir; para revisar, crie novo registro sem sobrescrever. Este painel serve para automatizar e evoluir o dashboard; a base principal é o dashboard da Jéssica com ChatGPT, Codex e Notion. Preencha origem e link_referencia."
+      }
+    },
+    "functions": [
+      {
+        "name": "sincronizar_agenda_google",
+        "title": "Sincronizar Google Agenda",
+        "description": "Lê a Google Agenda conectada e cria os atendimentos que ainda não existem (e cadastra pacientes de primeira consulta). Somente admin. Use quando a agenda do painel estiver desatualizada.",
+        "input_schema": { "type": "object", "properties": {} },
+        "handler": "/api/agenda/sincronizar",
+        "method": "post",
+        "annotations": { "read_only_hint": false, "destructive_hint": false, "idempotent_hint": true },
+        "disabled": true
+      },
+      {
+        "name": "processar_confirmacoes",
+        "title": "Enviar confirmações de 24h",
+        "description": "Envia e-mail de confirmação aos pacientes com atendimento nas próximas 24h e cria alertas para quem não respondeu em 4h. Somente admin. Envia e-mails reais aos pacientes.",
+        "input_schema": { "type": "object", "properties": {} },
+        "handler": "/api/confirmacoes/processar",
+        "method": "post",
+        "annotations": { "read_only_hint": false, "destructive_hint": false, "idempotent_hint": true },
+        "disabled": true
+      },
+      {
+        "name": "gerar_followups",
+        "title": "Gerar follow-ups do dia",
+        "description": "Prepara as mensagens de follow-up D1, D3, D7, D14 e D30 das sessões realizadas, como pendentes para envio por WhatsApp. Somente admin. Não envia nada sozinho.",
+        "input_schema": { "type": "object", "properties": {} },
+        "handler": "/api/followups/gerar",
+        "method": "post",
+        "annotations": { "read_only_hint": false, "destructive_hint": false, "idempotent_hint": true },
+        "disabled": true
+      },
+      {
+        "name": "gerar_revisoes",
+        "title": "Enviar revisões de 90 dias",
+        "description": "Envia e-mail de revisão aos pacientes sem atendimento há mais de 90 dias e registra cada envio. Somente admin. Envia e-mails reais aos pacientes.",
+        "input_schema": { "type": "object", "properties": {} },
+        "handler": "/api/revisoes/gerar",
+        "method": "post",
+        "annotations": { "read_only_hint": false, "destructive_hint": false, "idempotent_hint": true },
+        "disabled": true
+      },
+      {
+        "name": "cobrar_revisoes",
+        "title": "Criar tarefas de ligação",
+        "description": "Revisões enviadas sem resposta após o prazo de 3 dias passam para 'Contato telefônico', virando tarefa da secretaria. Somente admin.",
+        "input_schema": { "type": "object", "properties": {} },
+        "handler": "/api/revisoes/cobrar",
+        "method": "post",
+        "annotations": { "read_only_hint": false, "destructive_hint": false, "idempotent_hint": true },
+        "disabled": true
+      },
+      {
+        "name": "relatorio_revisoes",
+        "title": "Relatório semanal de revisões",
+        "description": "Retorna os números dos últimos 7 dias: revisões enviadas, respondidas, sem resposta e pendentes. Somente admin. Apenas leitura.",
+        "input_schema": { "type": "object", "properties": {} },
+        "handler": "/api/revisoes/relatorio",
+        "method": "post",
+        "annotations": { "read_only_hint": true, "destructive_hint": false, "idempotent_hint": true },
+        "disabled": true
+      },
+      {
+        "name": "resumo_projetos",
+        "title": "Resumo financeiro de projetos",
+        "description": "Retorna o resumo financeiro por projeto e plano vinculado (entradas, saídas e saldo). Somente admin. Apenas leitura.",
+        "input_schema": { "type": "object", "properties": {} },
+        "handler": "/api/projetos/resumo",
+        "method": "post",
+        "annotations": { "read_only_hint": true, "destructive_hint": false, "idempotent_hint": true },
+        "disabled": true
+      },
+      {
+        "name": "avisar_nova_atividade",
+        "title": "Avisar admin por e-mail",
+        "description": "Envia à administradora um e-mail de aviso sobre novo paciente ou novo atendimento. Somente admin.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "tipo": { "type": "string", "enum": ["paciente", "atendimento"], "description": "Tipo do aviso" },
+            "nome": { "type": "string", "description": "Nome do paciente (até 160 caracteres)" },
+            "quando": { "type": "string", "description": "Data/hora em texto livre (opcional, até 80 caracteres)" },
+            "detalhe": { "type": "string", "description": "Detalhes adicionais (opcional, até 400 caracteres)" }
+          },
+          "required": ["tipo", "nome"]
+        },
+        "handler": "/api/notificacoes/nova-atividade",
+        "method": "post",
+        "annotations": { "read_only_hint": false, "destructive_hint": false, "idempotent_hint": false },
+        "disabled": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "agenda_google_tempo_real",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "sincronizar": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "sincronizarAgenda",
+            "args": {
+              "origem": "google-calendar-webhook"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Criar ou atualizar atendimentos"
+          }
+        }
+      }
+    ]
+  },
+  "name": "Agenda Google em tempo real",
+  "description": "Sempre que a Google Agenda muda, cria atendimentos para sess\u00f5es novas, atualiza hor\u00e1rios alterados e marca como cancelados os eventos cancelados ou apagados.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "connector",
+      "events": [
+        "events"
+      ],
+      "integration_type": "googlecalendar",
+      "resource_id": "primary"
+    }
+  }
+}

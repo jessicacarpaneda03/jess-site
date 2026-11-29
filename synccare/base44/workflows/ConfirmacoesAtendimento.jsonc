@@ -1,0 +1,45 @@
+{
+  "name": "Confirma\u00e7\u00e3o de atendimentos",
+  "description": "A cada hora pede confirma\u00e7\u00e3o dos atendimentos que acontecem nas pr\u00f3ximas 24 horas e, se o paciente n\u00e3o responder em 4 horas, cria o alerta para ligar.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 * * * *",
+      "one_time_date": null,
+      "timezone": "America/Sao_Paulo",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "confirmacao_atendimentos",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "processar_confirmacoes": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "processarConfirmacoes",
+            "args": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Pedir confirma\u00e7\u00e3o e criar alertas",
+            "description": "24 horas antes envia o e-mail; ap\u00f3s 4 horas sem resposta cria o alerta"
+          }
+        }
+      }
+    ]
+  }
+}
