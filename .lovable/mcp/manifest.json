@@ -12,7 +12,7 @@
   "mcp": {
     "server": {
       "name": "dra-jessica-mcp",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "title": "Dra. Jéssica — Protocolo de Atendimento"
     },
     "tools": [
@@ -205,6 +205,567 @@
           },
           "required": [
             "context"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "painel_list_atendimentos",
+        "title": "Listar atendimentos do painel",
+        "description": "Lista atendimentos do usuário autenticado, com filtros de período, status e paciente. Não retorna observações.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "de": {
+              "description": "Data inicial YYYY-MM-DD, inclusive.",
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "ate": {
+              "description": "Data final YYYY-MM-DD, inclusive.",
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "Agendado",
+                "Confirmado",
+                "Realizado",
+                "Faltou",
+                "Cancelado"
+              ]
+            },
+            "paciente_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "limit": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "painel_get_atendimento",
+        "title": "Detalhar atendimento do painel",
+        "description": "Retorna um atendimento do usuário autenticado pelo ID, incluindo observações administrativas.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "painel_list_pacientes",
+        "title": "Listar pacientes do painel",
+        "description": "Lista pacientes do usuário autenticado, com busca por nome e filtro de ativo.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "search": {
+              "description": "Trecho do nome do paciente.",
+              "type": "string",
+              "maxLength": 120
+            },
+            "ativo": {
+              "type": "boolean"
+            },
+            "limit": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "painel_get_paciente",
+        "title": "Detalhar paciente do painel",
+        "description": "Retorna um paciente do usuário autenticado e seus últimos dez atendimentos.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "painel_list_followups",
+        "title": "Listar follow-ups do painel",
+        "description": "Lista follow-ups do usuário autenticado, incluindo nome do paciente e data do atendimento. Não envia mensagens.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "Pendente",
+                "Enviado",
+                "Ignorado"
+              ]
+            },
+            "marco": {
+              "type": "string",
+              "enum": [
+                "D1",
+                "D3",
+                "D7",
+                "D14",
+                "D30"
+              ]
+            },
+            "limit": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "painel_resumo_financeiro",
+        "title": "Resumir financeiro do painel",
+        "description": "Consolida atendimentos por status e pagamento, formas de pagamento e lançamentos financeiros no período.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "de": {
+              "description": "Data inicial YYYY-MM-DD, inclusive.",
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "ate": {
+              "description": "Data final YYYY-MM-DD, inclusive.",
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "painel_list_modelos",
+        "title": "Listar modelos do painel",
+        "description": "Lista os modelos de documentos e mensagens pertencentes ao usuário autenticado.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "painel_create_atendimento",
+        "title": "Criar atendimento do painel",
+        "description": "Cria um atendimento para o usuário autenticado, respeitando os campos e valores permitidos do painel. Não envia mensagens.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "paciente_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "paciente_nome": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "data_hora": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "duracao_min": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440
+            },
+            "tipo": {
+              "type": "string",
+              "enum": [
+                "Primeira consulta",
+                "Retorno",
+                "Renovação de receita",
+                "Outro"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "Agendado",
+                "Confirmado",
+                "Realizado",
+                "Faltou",
+                "Cancelado"
+              ]
+            },
+            "valor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 99999999.99
+            },
+            "pago": {
+              "type": "boolean"
+            },
+            "data_pagamento": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "forma_pagamento": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "Pix",
+                    "Cartão",
+                    "Dinheiro",
+                    "Transferência",
+                    "Doctoralia",
+                    "Outro"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "regime": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "PJ",
+                    "PF"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nota_emitida": {
+              "type": "boolean"
+            },
+            "nota_numero": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "origem": {
+              "type": "string",
+              "enum": [
+                "Manual",
+                "Google Agenda",
+                "Doctoralia",
+                "Notion"
+              ]
+            },
+            "observacoes": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 10000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "paciente_nome",
+            "data_hora"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "painel_update_atendimento",
+        "title": "Atualizar atendimento do painel",
+        "description": "Atualiza campos permitidos de um atendimento do usuário autenticado. Não permite trocar proprietário nem excluir registros.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "paciente_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "paciente_nome": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "data_hora": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "duracao_min": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440
+            },
+            "tipo": {
+              "type": "string",
+              "enum": [
+                "Primeira consulta",
+                "Retorno",
+                "Renovação de receita",
+                "Outro"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "Agendado",
+                "Confirmado",
+                "Realizado",
+                "Faltou",
+                "Cancelado"
+              ]
+            },
+            "valor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 99999999.99
+            },
+            "pago": {
+              "type": "boolean"
+            },
+            "data_pagamento": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "forma_pagamento": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "Pix",
+                    "Cartão",
+                    "Dinheiro",
+                    "Transferência",
+                    "Doctoralia",
+                    "Outro"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "regime": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "PJ",
+                    "PF"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nota_emitida": {
+              "type": "boolean"
+            },
+            "nota_numero": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "origem": {
+              "type": "string",
+              "enum": [
+                "Manual",
+                "Google Agenda",
+                "Doctoralia",
+                "Notion"
+              ]
+            },
+            "observacoes": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 10000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "painel_update_followup_status",
+        "title": "Atualizar status de follow-up",
+        "description": "Atualiza status e, opcionalmente, a mensagem de um follow-up do usuário autenticado. Marca enviado_em ao usar Enviado; nunca envia mensagens.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "Pendente",
+                "Enviado",
+                "Ignorado"
+              ]
+            },
+            "mensagem": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000
+            }
+          },
+          "required": [
+            "id",
+            "status"
           ]
         },
         "outputSchema": null
