@@ -14,6 +14,7 @@ const MENU = [
   { to: "/painel/financeiro", rotulo: "Financeiro" },
   { to: "/painel/planos", rotulo: "Planos" },
   { to: "/painel/modelos", rotulo: "Modelos" },
+  { to: "/painel/acessos", rotulo: "Acessos de IA" },
 ];
 
 export default function PainelLayout() {

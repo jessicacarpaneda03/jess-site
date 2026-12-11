@@ -22,6 +22,7 @@ import FollowUps from "./painel/pages/FollowUps.tsx";
 import Financeiro from "./painel/pages/Financeiro.tsx";
 import Planos from "./painel/pages/Planos.tsx";
 import Modelos from "./painel/pages/Modelos.tsx";
+import Acessos from "./painel/pages/Acessos.tsx";
 
 const queryClient = new QueryClient();
 
@@ -50,6 +51,7 @@ const App = () => (
             <Route path="financeiro" element={<Financeiro />} />
             <Route path="planos" element={<Planos />} />
             <Route path="modelos" element={<Modelos />} />
+            <Route path="acessos" element={<Acessos />} />
           </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
