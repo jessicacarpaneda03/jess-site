@@ -1705,12 +1705,423 @@ Escolha o melhor id e produza o suggested_text final.`;
   }
 });
 
+// supabase/functions/_shared/painel/tools/list-atendimentos.ts
+import { defineTool as defineTool7 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { z as z6 } from "npm:zod@^4.4.3";
+
+// supabase/functions/_shared/painel/access.ts
+import { createClient as createClient4 } from "npm:@supabase/supabase-js@^2.105.3";
+function runtimeEnv(name) {
+  const runtime = globalThis;
+  return runtime.Deno?.env?.get?.(name) ?? runtime.process?.env?.[name];
+}
+function configuredEnv(names) {
+  for (const name of names) {
+    const value = runtimeEnv(name)?.trim();
+    if (value) return value;
+  }
+  return void 0;
+}
+function projectUrl() {
+  const url = configuredEnv(["SUPABASE_URL", "VITE_SUPABASE_URL"]);
+  if (!url) throw new Error("SUPABASE_URL n\xE3o configurado.");
+  return url;
+}
+function publishableKey() {
+  const direct = configuredEnv(["SUPABASE_PUBLISHABLE_KEY", "VITE_SUPABASE_PUBLISHABLE_KEY"]);
+  if (direct) return direct;
+  const keyset = runtimeEnv("SUPABASE_PUBLISHABLE_KEYS");
+  if (keyset) {
+    try {
+      const parsed = JSON.parse(keyset);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        const keys = parsed;
+        const key = [keys.default, ...Object.values(keys)].find((value) => typeof value === "string" && value.trim().startsWith("sb_publishable_"))?.trim();
+        if (key) return key;
+      }
+    } catch {
+    }
+  }
+  const legacy = configuredEnv(["SUPABASE_ANON_KEY", "VITE_SUPABASE_ANON_KEY"]);
+  if (legacy) return legacy;
+  throw new Error("Chave p\xFAblica do banco n\xE3o configurada.");
+}
+function userAccess(ctx) {
+  const ownerId = ctx.getUserId();
+  const token = ctx.getToken();
+  if (!ctx.isAuthenticated() || !ownerId || !token) return null;
+  const db = createClient4(projectUrl(), publishableKey(), {
+    global: { headers: { Authorization: `Bearer ${token}` } },
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+  return {
+    db,
+    ownerId,
+    cliente: ctx.getClientId() ?? ctx.getUserEmail() ?? "oauth",
+    viaApiKey: false
+  };
+}
+function errorMessage(error) {
+  if (error && typeof error === "object" && "message" in error) {
+    return String(error.message);
+  }
+  return error instanceof Error ? error.message : String(error);
+}
+function toolError(message) {
+  return { content: [{ type: "text", text: message }], isError: true };
+}
+async function runPanelTool(ctx, boundAccess, meta, operation) {
+  const access = boundAccess ?? userAccess(ctx);
+  if (!access) return toolError("N\xE3o autenticado.");
+  if (access.viaApiKey && meta.acao !== "leitura") return toolError("Chaves de API permitem apenas leitura.");
+  const { error: auditError } = await access.db.from("painel_ai_acessos").insert({
+    owner_id: access.ownerId,
+    cliente: access.cliente,
+    ferramenta: meta.ferramenta,
+    alvo_id: meta.alvoId ?? null,
+    acao: meta.acao
+  });
+  if (auditError) return toolError(`N\xE3o foi poss\xEDvel registrar a auditoria: ${auditError.message}`);
+  try {
+    const result = await operation(access);
+    return { content: [{ type: "text", text: JSON.stringify(result ?? null) }] };
+  } catch (error) {
+    return toolError(errorMessage(error));
+  }
+}
+
+// supabase/functions/_shared/painel/schemas.ts
+import { z as z5 } from "npm:zod@^4.4.3";
+var dateInput = z5.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use a data no formato YYYY-MM-DD.").refine((value) => !Number.isNaN(Date.parse(`${value}T00:00:00Z`)), "Data inv\xE1lida.");
+var dateTimeInput = z5.string().min(1).max(40).refine((value) => !Number.isNaN(Date.parse(value)), "Use data e hora ISO 8601 v\xE1lidas.");
+var limitInput = z5.number().int().min(1).max(200).default(50);
+var atendimentoStatus = z5.enum(["Agendado", "Confirmado", "Realizado", "Faltou", "Cancelado"]);
+var followupStatus = z5.enum(["Pendente", "Enviado", "Ignorado"]);
+var followupMarco = z5.enum(["D1", "D3", "D7", "D14", "D30"]);
+var atendimentoListFields = "id,paciente_id,paciente_nome,data_hora,duracao_min,tipo,status,valor,pago,origem";
+var atendimentoUpdateShape = {
+  paciente_id: z5.string().uuid().nullish(),
+  paciente_nome: z5.string().trim().min(1).max(200).optional(),
+  data_hora: dateTimeInput.optional(),
+  duracao_min: z5.number().int().min(1).max(1440).optional(),
+  tipo: z5.enum(["Primeira consulta", "Retorno", "Renova\xE7\xE3o de receita", "Outro"]).optional(),
+  status: atendimentoStatus.optional(),
+  valor: z5.number().min(0).max(9999999999e-2).optional(),
+  pago: z5.boolean().optional(),
+  data_pagamento: dateInput.nullish(),
+  forma_pagamento: z5.enum(["Pix", "Cart\xE3o", "Dinheiro", "Transfer\xEAncia", "Doctoralia", "Outro"]).nullish(),
+  regime: z5.enum(["PJ", "PF"]).nullish(),
+  nota_emitida: z5.boolean().optional(),
+  nota_numero: z5.string().max(100).nullish(),
+  origem: z5.enum(["Manual", "Google Agenda", "Doctoralia", "Notion"]).optional(),
+  observacoes: z5.string().max(1e4).nullish()
+};
+var atendimentoCreateShape = {
+  ...atendimentoUpdateShape,
+  paciente_nome: z5.string().trim().min(1).max(200),
+  data_hora: dateTimeInput
+};
+function withoutUndefined(input) {
+  return Object.fromEntries(Object.entries(input).filter(([, value]) => value !== void 0));
+}
+
+// supabase/functions/_shared/painel/tools/list-atendimentos.ts
+function createPainelListAtendimentosTool(apiKeyAccess) {
+  return defineTool7({
+    name: "painel_list_atendimentos",
+    title: "Listar atendimentos do painel",
+    description: "Lista atendimentos do usu\xE1rio autenticado, com filtros de per\xEDodo, status e paciente. N\xE3o retorna observa\xE7\xF5es.",
+    inputSchema: {
+      de: dateInput.optional().describe("Data inicial YYYY-MM-DD, inclusive."),
+      ate: dateInput.optional().describe("Data final YYYY-MM-DD, inclusive."),
+      status: atendimentoStatus.optional(),
+      paciente_id: z6.string().uuid().optional(),
+      limit: limitInput
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    handler: async ({ de, ate, status, paciente_id, limit }, ctx) => runPanelTool(ctx, apiKeyAccess, { ferramenta: "painel_list_atendimentos", acao: "leitura" }, async ({ db, ownerId }) => {
+      let query = db.from("painel_atendimentos").select(atendimentoListFields).eq("owner_id", ownerId).order("data_hora", { ascending: false }).limit(limit);
+      if (de) query = query.gte("data_hora", `${de}T00:00:00.000Z`);
+      if (ate) query = query.lte("data_hora", `${ate}T23:59:59.999Z`);
+      if (status) query = query.eq("status", status);
+      if (paciente_id) query = query.eq("paciente_id", paciente_id);
+      const { data, error } = await query;
+      if (error) throw error;
+      return { count: data?.length ?? 0, items: data ?? [] };
+    })
+  });
+}
+var list_atendimentos_default = createPainelListAtendimentosTool();
+
+// supabase/functions/_shared/painel/tools/get-atendimento.ts
+import { defineTool as defineTool8 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { z as z7 } from "npm:zod@^4.4.3";
+function createPainelGetAtendimentoTool(apiKeyAccess) {
+  return defineTool8({
+    name: "painel_get_atendimento",
+    title: "Detalhar atendimento do painel",
+    description: "Retorna um atendimento do usu\xE1rio autenticado pelo ID, incluindo observa\xE7\xF5es administrativas.",
+    inputSchema: { id: z7.string().uuid() },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    handler: async ({ id }, ctx) => runPanelTool(ctx, apiKeyAccess, { ferramenta: "painel_get_atendimento", acao: "leitura", alvoId: id }, async ({ db, ownerId }) => {
+      const { data, error } = await db.from("painel_atendimentos").select(`${atendimentoListFields},data_pagamento,forma_pagamento,regime,nota_emitida,nota_numero,observacoes,created_at,updated_at`).eq("id", id).eq("owner_id", ownerId).single();
+      if (error) throw error;
+      return { atendimento: data };
+    })
+  });
+}
+var get_atendimento_default = createPainelGetAtendimentoTool();
+
+// supabase/functions/_shared/painel/tools/list-pacientes.ts
+import { defineTool as defineTool9 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { z as z8 } from "npm:zod@^4.4.3";
+function createPainelListPacientesTool(apiKeyAccess) {
+  return defineTool9({
+    name: "painel_list_pacientes",
+    title: "Listar pacientes do painel",
+    description: "Lista pacientes do usu\xE1rio autenticado, com busca por nome e filtro de ativo.",
+    inputSchema: {
+      search: z8.string().max(120).optional().describe("Trecho do nome do paciente."),
+      ativo: z8.boolean().optional(),
+      limit: limitInput
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    handler: async ({ search, ativo, limit }, ctx) => runPanelTool(ctx, apiKeyAccess, { ferramenta: "painel_list_pacientes", acao: "leitura" }, async ({ db, ownerId }) => {
+      let query = db.from("painel_pacientes").select("id,nome,telefone,email,cpf,data_nascimento,cidade,valor_consulta,frequencia,plano_id,ativo,created_at,updated_at").eq("owner_id", ownerId).order("nome", { ascending: true }).limit(limit);
+      const term = search?.trim().replace(/[%_]/g, "");
+      if (term) query = query.ilike("nome", `%${term}%`);
+      if (ativo !== void 0) query = query.eq("ativo", ativo);
+      const { data, error } = await query;
+      if (error) throw error;
+      return { count: data?.length ?? 0, items: data ?? [] };
+    })
+  });
+}
+var list_pacientes_default = createPainelListPacientesTool();
+
+// supabase/functions/_shared/painel/tools/get-paciente.ts
+import { defineTool as defineTool10 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { z as z9 } from "npm:zod@^4.4.3";
+function createPainelGetPacienteTool(apiKeyAccess) {
+  return defineTool10({
+    name: "painel_get_paciente",
+    title: "Detalhar paciente do painel",
+    description: "Retorna um paciente do usu\xE1rio autenticado e seus \xFAltimos dez atendimentos.",
+    inputSchema: { id: z9.string().uuid() },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    handler: async ({ id }, ctx) => runPanelTool(ctx, apiKeyAccess, { ferramenta: "painel_get_paciente", acao: "leitura", alvoId: id }, async ({ db, ownerId }) => {
+      const { data: paciente, error: pacienteError } = await db.from("painel_pacientes").select("id,nome,telefone,email,cpf,data_nascimento,cidade,valor_consulta,frequencia,plano_id,ativo,observacoes,created_at,updated_at").eq("id", id).eq("owner_id", ownerId).single();
+      if (pacienteError) throw pacienteError;
+      const { data: atendimentos, error: atendimentosError } = await db.from("painel_atendimentos").select(atendimentoListFields).eq("paciente_id", id).eq("owner_id", ownerId).order("data_hora", { ascending: false }).limit(10);
+      if (atendimentosError) throw atendimentosError;
+      return { paciente, ultimos_atendimentos: atendimentos ?? [] };
+    })
+  });
+}
+var get_paciente_default = createPainelGetPacienteTool();
+
+// supabase/functions/_shared/painel/tools/list-followups.ts
+import { defineTool as defineTool11 } from "npm:@lovable.dev/mcp-js@0.20.1";
+function createPainelListFollowupsTool(apiKeyAccess) {
+  return defineTool11({
+    name: "painel_list_followups",
+    title: "Listar follow-ups do painel",
+    description: "Lista follow-ups do usu\xE1rio autenticado, incluindo nome do paciente e data do atendimento. N\xE3o envia mensagens.",
+    inputSchema: {
+      status: followupStatus.optional(),
+      marco: followupMarco.optional(),
+      limit: limitInput
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    handler: async ({ status, marco, limit }, ctx) => runPanelTool(ctx, apiKeyAccess, { ferramenta: "painel_list_followups", acao: "leitura" }, async ({ db, ownerId }) => {
+      let query = db.from("painel_followups").select("id,atendimento_id,marco,mensagem,status,enviado_em,created_at,updated_at,atendimento:painel_atendimentos!inner(paciente_nome,data_hora,owner_id)").eq("owner_id", ownerId).eq("painel_atendimentos.owner_id", ownerId).order("created_at", { ascending: false }).limit(limit);
+      if (status) query = query.eq("status", status);
+      if (marco) query = query.eq("marco", marco);
+      const { data, error } = await query;
+      if (error) throw error;
+      const items = (data ?? []).map(({ atendimento, ...followup }) => {
+        const joined = Array.isArray(atendimento) ? atendimento[0] : atendimento;
+        return {
+          ...followup,
+          paciente_nome: joined?.paciente_nome ?? null,
+          data_hora: joined?.data_hora ?? null
+        };
+      });
+      return { count: items.length, items };
+    })
+  });
+}
+var list_followups_default = createPainelListFollowupsTool();
+
+// supabase/functions/_shared/painel/tools/resumo-financeiro.ts
+import { defineTool as defineTool12 } from "npm:@lovable.dev/mcp-js@0.20.1";
+var money = (value) => Number(value.toFixed(2));
+function createPainelResumoFinanceiroTool(apiKeyAccess) {
+  return defineTool12({
+    name: "painel_resumo_financeiro",
+    title: "Resumir financeiro do painel",
+    description: "Consolida atendimentos por status e pagamento, formas de pagamento e lan\xE7amentos financeiros no per\xEDodo.",
+    inputSchema: {
+      de: dateInput.optional().describe("Data inicial YYYY-MM-DD, inclusive."),
+      ate: dateInput.optional().describe("Data final YYYY-MM-DD, inclusive.")
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    handler: async ({ de, ate }, ctx) => runPanelTool(ctx, apiKeyAccess, { ferramenta: "painel_resumo_financeiro", acao: "leitura" }, async ({ db, ownerId }) => {
+      let atendimentosQuery = db.from("painel_atendimentos").select("status,valor,pago,forma_pagamento").eq("owner_id", ownerId);
+      if (de) atendimentosQuery = atendimentosQuery.gte("data_hora", `${de}T00:00:00.000Z`);
+      if (ate) atendimentosQuery = atendimentosQuery.lte("data_hora", `${ate}T23:59:59.999Z`);
+      let lancamentosQuery = db.from("painel_lancamentos").select("tipo,valor,efetivado").eq("owner_id", ownerId);
+      if (de) lancamentosQuery = lancamentosQuery.gte("data", de);
+      if (ate) lancamentosQuery = lancamentosQuery.lte("data", ate);
+      const [{ data: atendimentosData, error: atendimentosError }, { data: lancamentosData, error: lancamentosError }] = await Promise.all([atendimentosQuery, lancamentosQuery]);
+      if (atendimentosError) throw atendimentosError;
+      if (lancamentosError) throw lancamentosError;
+      const porStatus = {};
+      const porFormaPagamento = {};
+      const pagamento = {
+        pago: { quantidade: 0, valor: 0 },
+        nao_pago: { quantidade: 0, valor: 0 }
+      };
+      for (const row of atendimentosData ?? []) {
+        const valor = Number(row.valor ?? 0);
+        const status = porStatus[row.status] ?? { quantidade: 0, valor: 0 };
+        status.quantidade += 1;
+        status.valor += valor;
+        porStatus[row.status] = status;
+        const grupo = row.pago ? pagamento.pago : pagamento.nao_pago;
+        grupo.quantidade += 1;
+        grupo.valor += valor;
+        const forma = row.forma_pagamento ?? "N\xE3o informado";
+        porFormaPagamento[forma] = (porFormaPagamento[forma] ?? 0) + 1;
+      }
+      for (const item of Object.values(porStatus)) item.valor = money(item.valor);
+      pagamento.pago.valor = money(pagamento.pago.valor);
+      pagamento.nao_pago.valor = money(pagamento.nao_pago.valor);
+      const lancamentos = {
+        quantidade: 0,
+        total_entradas: 0,
+        total_saidas: 0,
+        saldo: 0,
+        entradas_efetivadas: 0,
+        saidas_efetivadas: 0,
+        saldo_efetivado: 0
+      };
+      for (const row of lancamentosData ?? []) {
+        const valor = Number(row.valor ?? 0);
+        const entrada = row.tipo === "Entrada";
+        lancamentos.quantidade += 1;
+        if (entrada) lancamentos.total_entradas += valor;
+        else lancamentos.total_saidas += valor;
+        lancamentos.saldo += entrada ? valor : -valor;
+        if (row.efetivado) {
+          if (entrada) lancamentos.entradas_efetivadas += valor;
+          else lancamentos.saidas_efetivadas += valor;
+          lancamentos.saldo_efetivado += entrada ? valor : -valor;
+        }
+      }
+      for (const key of Object.keys(lancamentos)) {
+        if (key !== "quantidade") lancamentos[key] = money(lancamentos[key]);
+      }
+      return {
+        periodo: { de: de ?? null, ate: ate ?? null },
+        atendimentos: { por_status: porStatus, por_pagamento: pagamento, quantidade_por_forma_pagamento: porFormaPagamento },
+        lancamentos
+      };
+    })
+  });
+}
+var resumo_financeiro_default = createPainelResumoFinanceiroTool();
+
+// supabase/functions/_shared/painel/tools/list-modelos.ts
+import { defineTool as defineTool13 } from "npm:@lovable.dev/mcp-js@0.20.1";
+function createPainelListModelosTool(apiKeyAccess) {
+  return defineTool13({
+    name: "painel_list_modelos",
+    title: "Listar modelos do painel",
+    description: "Lista os modelos de documentos e mensagens pertencentes ao usu\xE1rio autenticado.",
+    inputSchema: {},
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    handler: async (_args, ctx) => runPanelTool(ctx, apiKeyAccess, { ferramenta: "painel_list_modelos", acao: "leitura" }, async ({ db, ownerId }) => {
+      const { data, error } = await db.from("painel_modelos").select("id,titulo,tipo,conteudo,created_at,updated_at").eq("owner_id", ownerId).order("titulo", { ascending: true });
+      if (error) throw error;
+      return { count: data?.length ?? 0, items: data ?? [] };
+    })
+  });
+}
+var list_modelos_default = createPainelListModelosTool();
+
+// supabase/functions/_shared/painel/tools/create-atendimento.ts
+import { defineTool as defineTool14 } from "npm:@lovable.dev/mcp-js@0.20.1";
+function createPainelCreateAtendimentoTool(apiKeyAccess) {
+  return defineTool14({
+    name: "painel_create_atendimento",
+    title: "Criar atendimento do painel",
+    description: "Cria um atendimento para o usu\xE1rio autenticado, respeitando os campos e valores permitidos do painel. N\xE3o envia mensagens.",
+    inputSchema: atendimentoCreateShape,
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    handler: async (input, ctx) => runPanelTool(ctx, apiKeyAccess, { ferramenta: "painel_create_atendimento", acao: "escrita" }, async ({ db, ownerId }) => {
+      const dados = withoutUndefined(input);
+      const { data, error } = await db.from("painel_atendimentos").insert({ ...dados, owner_id: ownerId }).select(`${atendimentoListFields},data_pagamento,forma_pagamento,regime,nota_emitida,nota_numero,observacoes,created_at,updated_at`).single();
+      if (error) throw error;
+      return { atendimento: data };
+    })
+  });
+}
+var create_atendimento_default = createPainelCreateAtendimentoTool();
+
+// supabase/functions/_shared/painel/tools/update-atendimento.ts
+import { defineTool as defineTool15 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { z as z10 } from "npm:zod@^4.4.3";
+function createPainelUpdateAtendimentoTool(apiKeyAccess) {
+  return defineTool15({
+    name: "painel_update_atendimento",
+    title: "Atualizar atendimento do painel",
+    description: "Atualiza campos permitidos de um atendimento do usu\xE1rio autenticado. N\xE3o permite trocar propriet\xE1rio nem excluir registros.",
+    inputSchema: { id: z10.string().uuid(), ...atendimentoUpdateShape },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    handler: async ({ id, ...input }, ctx) => runPanelTool(ctx, apiKeyAccess, { ferramenta: "painel_update_atendimento", acao: "escrita", alvoId: id }, async ({ db, ownerId }) => {
+      const dados = withoutUndefined(input);
+      if (Object.keys(dados).length === 0) throw new Error("Informe ao menos um campo para atualizar.");
+      const { data, error } = await db.from("painel_atendimentos").update(dados).eq("id", id).eq("owner_id", ownerId).select(`${atendimentoListFields},data_pagamento,forma_pagamento,regime,nota_emitida,nota_numero,observacoes,created_at,updated_at`).single();
+      if (error) throw error;
+      return { atendimento: data };
+    })
+  });
+}
+var update_atendimento_default = createPainelUpdateAtendimentoTool();
+
+// supabase/functions/_shared/painel/tools/update-followup-status.ts
+import { defineTool as defineTool16 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { z as z11 } from "npm:zod@^4.4.3";
+function createPainelUpdateFollowupStatusTool(apiKeyAccess) {
+  return defineTool16({
+    name: "painel_update_followup_status",
+    title: "Atualizar status de follow-up",
+    description: "Atualiza status e, opcionalmente, a mensagem de um follow-up do usu\xE1rio autenticado. Marca enviado_em ao usar Enviado; nunca envia mensagens.",
+    inputSchema: {
+      id: z11.string().uuid(),
+      status: followupStatus,
+      mensagem: z11.string().trim().min(1).max(1e4).optional()
+    },
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    handler: async ({ id, status, mensagem }, ctx) => runPanelTool(ctx, apiKeyAccess, { ferramenta: "painel_update_followup_status", acao: "escrita", alvoId: id }, async ({ db, ownerId }) => {
+      const dados = { status };
+      if (mensagem !== void 0) dados.mensagem = mensagem;
+      if (status === "Enviado") dados.enviado_em = (/* @__PURE__ */ new Date()).toISOString();
+      const { data, error } = await db.from("painel_followups").update(dados).eq("id", id).eq("owner_id", ownerId).select("id,atendimento_id,marco,mensagem,status,enviado_em,created_at,updated_at").single();
+      if (error) throw error;
+      return { followup: data };
+    })
+  });
+}
+var update_followup_status_default = createPainelUpdateFollowupStatusTool();
+
 // src/lib/mcp/index.ts
 var projectRef = "faripwgamoymvjdanvpf";
 var mcp_default = defineMcp({
   name: "dra-jessica-mcp",
   title: "Dra. J\xE9ssica \u2014 Protocolo de Atendimento",
-  version: "0.2.0",
+  version: "0.3.0",
   instructions: "Ferramentas do consult\xF3rio da Dra. J\xE9ssica Carpaneda (psiquiatra). Respostas SEMPRE em primeira pessoa. Use `formulate_reply` para gerar respostas livres (WhatsApp, opini\xE3o p\xFAblica ou Novidade Doctoralia); `list_quick_replies` para consultar os templates da biblioteca; `update_quick_reply` para salvar uma personaliza\xE7\xE3o (override por usu\xE1rio); `suggest_quick_reply` para escolher o melhor template dado o contexto de uma mensagem recebida; `list_services` para valores/dura\xE7\xE3o; `get_contact_info` para dados profissionais.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
@@ -1722,7 +2133,17 @@ var mcp_default = defineMcp({
     get_contact_info_default,
     list_quick_replies_default,
     update_quick_reply_default,
-    suggest_quick_reply_default
+    suggest_quick_reply_default,
+    list_atendimentos_default,
+    get_atendimento_default,
+    list_pacientes_default,
+    get_paciente_default,
+    list_followups_default,
+    resumo_financeiro_default,
+    list_modelos_default,
+    create_atendimento_default,
+    update_atendimento_default,
+    update_followup_status_default
   ]
 });
 

@@ -1,0 +1,9 @@
+{
+  "imports": {
+    "@lovable.dev/mcp-js": "npm:@lovable.dev/mcp-js@0.20.1",
+    "@lovable.dev/mcp-js/": "npm:@lovable.dev/mcp-js@0.20.1/",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.105.3",
+    "@supabase/supabase-js/": "npm:@supabase/supabase-js@2.105.3/",
+    "zod": "npm:zod@4.4.3"
+  }
+}

@@ -8,6 +8,13 @@
       "when": 1796655053054,
       "tag": "0000_painel_consultorio",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797021872026,
+      "tag": "0001_painel_ai_access_and_api_keys",
+      "breakpoints": true
     }
   ]
 }

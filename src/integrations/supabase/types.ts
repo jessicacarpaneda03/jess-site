@@ -14,6 +14,74 @@ export type Database = {
   }
   public: {
     Tables: {
+      painel_ai_acessos: {
+        Row: {
+          acao: string
+          alvo_id: string | null
+          cliente: string | null
+          criado_em: string
+          ferramenta: string
+          id: string
+          owner_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          acao: string
+          alvo_id?: string | null
+          cliente?: string | null
+          criado_em?: string
+          ferramenta: string
+          id?: string
+          owner_id?: string
+        }
+        Update: {
+          acao?: string
+          alvo_id?: string | null
+          cliente?: string | null
+          criado_em?: string
+          ferramenta?: string
+          id?: string
+          owner_id?: string
+        }
+        Relationships: []
+      }
+      painel_api_keys: {
+        Row: {
+          criado_em: string
+          escopo: string
+          id: string
+          key_hash: string
+          nome: string
+          owner_id: string
+          prefixo: string
+          revogada_em: string | null
+          ultimo_uso: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          criado_em?: string
+          escopo?: string
+          id?: string
+          key_hash: string
+          nome: string
+          owner_id?: string
+          prefixo: string
+          revogada_em?: string | null
+          ultimo_uso?: string | null
+        }
+        Update: {
+          criado_em?: string
+          escopo?: string
+          id?: string
+          key_hash?: string
+          nome?: string
+          owner_id?: string
+          prefixo?: string
+          revogada_em?: string | null
+          ultimo_uso?: string | null
+        }
+        Relationships: []
+      }
       painel_atendimentos: {
         Row: {
           created_at: string
